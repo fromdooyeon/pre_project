@@ -102,6 +102,23 @@ export async function getSiteData(): Promise<SiteData> {
   }
 }
 
+/** Fresh lookup of one product's image (and store) for /api/img — skips the page data cache so a photo
+ *  added by the crawler or an admin shows up at once. Falls back to the bundled data without a DB. */
+export async function getImageSource(id: string): Promise<{ url: string; store: StoreId } | null> {
+  if (SUPABASE_URL && SUPABASE_ANON_KEY) {
+    if (!/^[0-9a-f-]{36}$/i.test(id)) return null;
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/web_products?select=image_url,store&id=eq.${id}&limit=1`, {
+      headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` },
+      cache: 'no-store',
+    });
+    if (!res.ok) return null;
+    const [row] = (await res.json()) as { image_url: string | null; store: StoreId }[];
+    return row?.image_url ? { url: row.image_url, store: row.store } : null;
+  }
+  const p = (sample.products as unknown as Product[]).find((x) => x.id === id);
+  return p?.imageUrl ? { url: p.imageUrl, store: p.store } : null;
+}
+
 export async function getProduct(id: string): Promise<{ product: Product | null; data: SiteData }> {
   const data = await getSiteData();
   return { product: data.products.find((p) => p.id === id) ?? null, data };
