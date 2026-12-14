@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import Link from 'next/link';
-import { Delta, ProductPhoto, StoreChip } from './ui';
+import { Delta, ProductPhoto, StoreChip, photoSrc } from './ui';
 import { useReducedMotion } from '@/lib/client';
 import { won } from '@/lib/format';
 import { STORES, storeById } from '@/lib/stores';
@@ -87,7 +87,7 @@ export default function RankingView({ ranking, byStore, keywords }: { ranking: R
               <div className="wob" style={{ animationDelay: `${k * 0.5}s` }}>
                 <Link href={`/p/${r.product.id}`} className={`rank-top${hi === k ? ' hot' : ''}`}>
                   <span className="rank-thumb">
-                    <ProductPhoto src={r.product.imageUrl} alt={r.product.name} className="photo" />
+                    <ProductPhoto src={photoSrc(r.product)} alt={r.product.name} className="photo" />
                     <span className="medal wig" style={{ animationDelay: `${k * 0.9}s`, background: MEDALS[k][0], color: MEDALS[k][1] }}>{r.rank}</span>
                   </span>
                   <span className="rank-body">

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { SiteHeader } from '@/components/Chrome';
 import { OutLink, TasteMatch, ViewTracker } from '@/components/DetailParts';
-import { Badge, LikeButton, ProductCard, ProductPhoto } from '@/components/ui';
+import { Badge, LikeButton, ProductCard, ProductPhoto, photoSrc } from '@/components/ui';
 import { getProduct } from '@/lib/data';
 import { categoryName } from '@/lib/categories';
 import { isNew, updatedLabel, won } from '@/lib/format';
@@ -38,7 +38,7 @@ export default async function ProductPage({ params }: Params) {
       <main className="page">
         <div className="detail">
           <div className="detail-media">
-            <ProductPhoto src={p.imageUrl} alt={p.name} />
+            <ProductPhoto src={photoSrc(p)} alt={p.name} />
           </div>
           <div className="detail-info">
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, paddingTop: 20 }}>

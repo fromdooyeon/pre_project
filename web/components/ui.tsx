@@ -66,6 +66,10 @@ export function MoaBubble({ pose = 'cheer', children }: { pose?: keyof typeof MO
 }
 
 /** an official product photo, with a calm placeholder if the store's server refuses or the photo is missing */
+/** Product photos load through our own server (/api/img/<id>), which fetches the official image
+ *  from Seoul and caches it, so store CDNs that block other sites or other countries still show. */
+export const photoSrc = (p: { id: string; imageUrl: string | null }) => (p.imageUrl ? `/api/img/${encodeURIComponent(p.id)}` : null);
+
 export function ProductPhoto({ src, alt, className }: { src: string | null; alt: string; className?: string }) {
   const [failed, setFailed] = useState(false);
   if (!src || failed) return <span className="ph">상품 이미지</span>;
@@ -96,7 +100,7 @@ export function ProductCard({ product: p, match }: { product: Product; match?: n
     <article className="sm-card">
       <div style={{ position: 'relative' }}>
         <Link href={`/p/${p.id}`} className="sm-card-img" aria-label={p.name}>
-          <ProductPhoto src={p.imageUrl} alt={p.name} />
+          <ProductPhoto src={photoSrc(p)} alt={p.name} />
           <span className="sm-card-tags">
             {isNew(p.firstSeenAt) && <Badge tone="new">NEW</Badge>}
             {p.promo && <Badge tone="promo">{p.promo}</Badge>}
