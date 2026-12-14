@@ -1,0 +1,644 @@
+{
+ "note": "예시 데이터입니다. Supabase를 연결하면 실제 수집 데이터로 바뀝니다.",
+ "lastUpdatedAt": "2026-12-15T07:00:00+09:00",
+ "products": [
+  {
+   "id": "s01",
+   "store": "cu",
+   "name": "꾸덕 초코 생크림빵",
+   "price": 2900,
+   "imageUrl": null,
+   "sourceUrl": "https://cu.bgfretail.com/",
+   "category": "bakery",
+   "firstSeenAt": "2026-12-12T07:00:00+09:00",
+   "promo": "1+1",
+   "taste": {
+    "kind": "bread",
+    "sweet": 90,
+    "texture": 80,
+    "spicy": 0,
+    "purpose": "snack"
+   },
+   "summary": "꾸덕한 초코에 단맛 강함, 품절 언급 급증",
+   "summaryType": "reaction",
+   "mentionCount": 23,
+   "summaryAt": "2026-12-15T07:00:00+09:00",
+   "popularity": 0.95
+  },
+  {
+   "id": "s02",
+   "store": "cu",
+   "name": "흑임자 크림 모찌",
+   "price": 3300,
+   "imageUrl": null,
+   "sourceUrl": "https://cu.bgfretail.com/",
+   "category": "bakery",
+   "firstSeenAt": "2026-12-13T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "bread",
+    "sweet": 70,
+    "texture": 90,
+    "spicy": 0,
+    "purpose": "snack"
+   },
+   "summary": "고소한 흑임자에 쫀득한 식감, 호불호 적음",
+   "summaryType": "reaction",
+   "mentionCount": 11,
+   "summaryAt": "2026-12-15T07:00:00+09:00",
+   "popularity": 0.7
+  },
+  {
+   "id": "s03",
+   "store": "gs25",
+   "name": "두바이 쫀득쿠키",
+   "price": 4500,
+   "imageUrl": null,
+   "sourceUrl": "https://gs25.gsretail.com/",
+   "category": "bakery",
+   "firstSeenAt": "2026-12-04T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "bread",
+    "sweet": 85,
+    "texture": 40,
+    "spicy": 0,
+    "purpose": "snack"
+   },
+   "summary": "카다이프 바삭함 살아있음, 가격은 아쉽다는 반응",
+   "summaryType": "reaction",
+   "mentionCount": 41,
+   "summaryAt": "2026-12-15T07:00:00+09:00",
+   "popularity": 1.0
+  },
+  {
+   "id": "s04",
+   "store": "seven",
+   "name": "말차 크림 롤케이크",
+   "price": 3900,
+   "imageUrl": null,
+   "sourceUrl": "https://www.7-eleven.co.kr/",
+   "category": "bakery",
+   "firstSeenAt": "2026-12-06T07:00:00+09:00",
+   "promo": "2+1",
+   "taste": {
+    "kind": "bread",
+    "sweet": 60,
+    "texture": 85,
+    "spicy": 0,
+    "purpose": "snack"
+   },
+   "summary": "쌉싸름한 말차 크림이 진하고 덜 달아요",
+   "summaryType": "reaction",
+   "mentionCount": 9,
+   "summaryAt": "2026-12-15T07:00:00+09:00",
+   "popularity": 0.55
+  },
+  {
+   "id": "s05",
+   "store": "seven",
+   "name": "매콤 허니버터 팝콘",
+   "price": 2200,
+   "imageUrl": null,
+   "sourceUrl": "https://www.7-eleven.co.kr/",
+   "category": "snack",
+   "firstSeenAt": "2026-12-12T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "snack",
+    "sweet": 60,
+    "texture": 10,
+    "spicy": 2,
+    "purpose": "snack"
+   },
+   "summary": "달콤하다 끝맛이 매콤, 맥주 안주로 호평",
+   "summaryType": "reaction",
+   "mentionCount": 14,
+   "summaryAt": "2026-12-15T07:00:00+09:00",
+   "popularity": 0.75
+  },
+  {
+   "id": "s06",
+   "store": "seven",
+   "name": "바삭 버터갈릭 감자칩",
+   "price": 1700,
+   "imageUrl": null,
+   "sourceUrl": "https://www.7-eleven.co.kr/",
+   "category": "snack",
+   "firstSeenAt": "2026-12-05T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "snack",
+    "sweet": 25,
+    "texture": 5,
+    "spicy": 0,
+    "purpose": "snack"
+   },
+   "summary": "버터향 진하고 짭짤, 맥주 안주로 호평",
+   "summaryType": "reaction",
+   "mentionCount": 17,
+   "summaryAt": "2026-12-15T07:00:00+09:00",
+   "popularity": 0.8
+  },
+  {
+   "id": "s07",
+   "store": "emart24",
+   "name": "불닭 치즈 스낵",
+   "price": 1800,
+   "imageUrl": null,
+   "sourceUrl": "https://www.emart24.co.kr/",
+   "category": "snack",
+   "firstSeenAt": "2026-12-11T07:00:00+09:00",
+   "promo": "2+1",
+   "taste": {
+    "kind": "snack",
+    "sweet": 30,
+    "texture": 15,
+    "spicy": 4,
+    "purpose": "snack"
+   },
+   "summary": "불닭 매운맛에 치즈가 살짝 도는 과자",
+   "summaryType": "intro",
+   "mentionCount": 2,
+   "summaryAt": "2026-12-15T07:00:00+09:00",
+   "popularity": 0.5
+  },
+  {
+   "id": "s08",
+   "store": "gs25",
+   "name": "고구마 크림치즈 베이글",
+   "price": 3500,
+   "imageUrl": null,
+   "sourceUrl": "https://gs25.gsretail.com/",
+   "category": "sandwich",
+   "firstSeenAt": "2026-12-03T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "sandwich",
+    "sweet": 55,
+    "texture": 70,
+    "spicy": 0,
+    "purpose": "both"
+   },
+   "summary": "달달한 고구마와 짭짤한 크림치즈의 단짠",
+   "summaryType": "reaction",
+   "mentionCount": 8,
+   "summaryAt": "2026-12-15T07:00:00+09:00",
+   "popularity": 0.6
+  },
+  {
+   "id": "s09",
+   "store": "seven",
+   "name": "딸기 생크림 샌드위치",
+   "price": 3800,
+   "imageUrl": null,
+   "sourceUrl": "https://www.7-eleven.co.kr/",
+   "category": "sandwich",
+   "firstSeenAt": "2026-12-13T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "sandwich",
+    "sweet": 90,
+    "texture": 85,
+    "spicy": 0,
+    "purpose": "snack"
+   },
+   "summary": "겨울 딸기 듬뿍, 생크림은 가볍고 덜 달아요",
+   "summaryType": "reaction",
+   "mentionCount": 19,
+   "summaryAt": "2026-12-15T07:00:00+09:00",
+   "popularity": 0.85
+  },
+  {
+   "id": "s10",
+   "store": "gs25",
+   "name": "매운 치킨 버거",
+   "price": 4300,
+   "imageUrl": null,
+   "sourceUrl": "https://gs25.gsretail.com/",
+   "category": "sandwich",
+   "firstSeenAt": "2026-12-07T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "sandwich",
+    "sweet": 30,
+    "texture": 45,
+    "spicy": 3,
+    "purpose": "meal"
+   },
+   "summary": "바삭한 패티에 매콤한 소스를 더한 버거",
+   "summaryType": "intro",
+   "mentionCount": 1,
+   "summaryAt": "2026-12-15T07:00:00+09:00",
+   "popularity": 0.45
+  },
+  {
+   "id": "s11",
+   "store": "emart24",
+   "name": "순두부 열라면 컵",
+   "price": 1900,
+   "imageUrl": null,
+   "sourceUrl": "https://www.emart24.co.kr/",
+   "category": "noodle",
+   "firstSeenAt": "2026-12-10T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "noodle",
+    "sweet": 15,
+    "texture": 50,
+    "spicy": 3,
+    "purpose": "meal"
+   },
+   "summary": "국물이 칼칼하고 순두부가 넉넉하다는 반응",
+   "summaryType": "reaction",
+   "mentionCount": 7,
+   "summaryAt": "2026-12-15T07:00:00+09:00",
+   "popularity": 0.6
+  },
+  {
+   "id": "s12",
+   "store": "cu",
+   "name": "크림 까르보 불닭면",
+   "price": 2000,
+   "imageUrl": null,
+   "sourceUrl": "https://cu.bgfretail.com/",
+   "category": "noodle",
+   "firstSeenAt": "2026-12-08T07:00:00+09:00",
+   "promo": "1+1",
+   "taste": {
+    "kind": "noodle",
+    "sweet": 40,
+    "texture": 55,
+    "spicy": 4,
+    "purpose": "meal"
+   },
+   "summary": "크림이 부드럽지만 끝맛은 확실히 매워요",
+   "summaryType": "reaction",
+   "mentionCount": 12,
+   "summaryAt": "2026-12-15T07:00:00+09:00",
+   "popularity": 0.7
+  },
+  {
+   "id": "s13",
+   "store": "emart24",
+   "name": "불닭 크림 삼각김밥",
+   "price": 1800,
+   "imageUrl": null,
+   "sourceUrl": "https://www.emart24.co.kr/",
+   "category": "lunchbox",
+   "firstSeenAt": "2026-12-02T07:00:00+09:00",
+   "promo": "1+1",
+   "taste": {
+    "kind": "rice",
+    "sweet": 35,
+    "texture": 60,
+    "spicy": 3,
+    "purpose": "both"
+   },
+   "summary": "크림이 매운맛을 잡아줘 맵찔이도 도전 가능",
+   "summaryType": "reaction",
+   "mentionCount": 26,
+   "summaryAt": "2026-12-15T07:00:00+09:00",
+   "popularity": 0.9
+  },
+  {
+   "id": "s14",
+   "store": "cu",
+   "name": "치즈 듬뿍 김치볶음밥",
+   "price": 4500,
+   "imageUrl": null,
+   "sourceUrl": "https://cu.bgfretail.com/",
+   "category": "lunchbox",
+   "firstSeenAt": "2026-12-09T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "rice",
+    "sweet": 25,
+    "texture": 60,
+    "spicy": 1,
+    "purpose": "meal"
+   },
+   "summary": "김치 산미에 치즈가 고소, 양이 넉넉해요",
+   "summaryType": "reaction",
+   "mentionCount": 5,
+   "summaryAt": "2026-12-15T07:00:00+09:00",
+   "popularity": 0.5
+  },
+  {
+   "id": "s15",
+   "store": "gs25",
+   "name": "직화 불고기 도시락",
+   "price": 5900,
+   "imageUrl": null,
+   "sourceUrl": "https://gs25.gsretail.com/",
+   "category": "lunchbox",
+   "firstSeenAt": "2026-12-11T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "rice",
+    "sweet": 45,
+    "texture": 55,
+    "spicy": 0,
+    "purpose": "meal"
+   },
+   "summary": "달짝지근한 직화 불고기를 담은 한 끼 도시락",
+   "summaryType": "intro",
+   "mentionCount": 2,
+   "summaryAt": "2026-12-15T07:00:00+09:00",
+   "popularity": 0.65
+  },
+  {
+   "id": "s16",
+   "store": "seven",
+   "name": "참치마요 계란 김밥",
+   "price": 2800,
+   "imageUrl": null,
+   "sourceUrl": "https://www.7-eleven.co.kr/",
+   "category": "lunchbox",
+   "firstSeenAt": "2026-12-10T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "rice",
+    "sweet": 35,
+    "texture": 60,
+    "spicy": 0,
+    "purpose": "both"
+   },
+   "summary": "고소한 참치마요에 계란 지단, 무난한 맛",
+   "summaryType": "reaction",
+   "mentionCount": 4,
+   "summaryAt": "2026-12-15T07:00:00+09:00",
+   "popularity": 0.55
+  },
+  {
+   "id": "s17",
+   "store": "gs25",
+   "name": "딸기 우유 푸딩",
+   "price": 2500,
+   "imageUrl": null,
+   "sourceUrl": "https://gs25.gsretail.com/",
+   "category": "bakery",
+   "firstSeenAt": "2026-12-12T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "etc",
+    "sweet": 90,
+    "texture": 95,
+    "spicy": 0,
+    "purpose": "snack"
+   },
+   "summary": "부드럽고 진한 딸기우유 맛, 아이들 반응 좋음",
+   "summaryType": "reaction",
+   "mentionCount": 6,
+   "summaryAt": "2026-12-15T07:00:00+09:00",
+   "popularity": 0.65
+  },
+  {
+   "id": "s18",
+   "store": "emart24",
+   "name": "레몬 하이볼 젤리",
+   "price": 2400,
+   "imageUrl": null,
+   "sourceUrl": "https://www.emart24.co.kr/",
+   "category": "etc",
+   "firstSeenAt": "2026-12-13T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "etc",
+    "sweet": 55,
+    "texture": 80,
+    "spicy": 0,
+    "purpose": "snack"
+   },
+   "summary": "상큼한 레몬에 하이볼 향을 더한 젤리",
+   "summaryType": "intro",
+   "mentionCount": 2,
+   "summaryAt": "2026-12-15T07:00:00+09:00",
+   "popularity": 0.4
+  },
+  {
+   "id": "s19",
+   "store": "cu",
+   "name": "흑당 밀크티",
+   "price": 2300,
+   "imageUrl": null,
+   "sourceUrl": "https://cu.bgfretail.com/",
+   "category": "drink",
+   "firstSeenAt": "2026-12-07T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "etc",
+    "sweet": 85,
+    "texture": 90,
+    "spicy": 0,
+    "purpose": "snack"
+   },
+   "summary": "흑당 시럽이 진하고 밀크티는 부드러워요",
+   "summaryType": "reaction",
+   "mentionCount": 5,
+   "summaryAt": "2026-12-15T07:00:00+09:00",
+   "popularity": 0.55
+  },
+  {
+   "id": "s20",
+   "store": "seven",
+   "name": "제주 말차 라떼",
+   "price": 2700,
+   "imageUrl": null,
+   "sourceUrl": "https://www.7-eleven.co.kr/",
+   "category": "drink",
+   "firstSeenAt": "2026-12-09T07:00:00+09:00",
+   "promo": "1+1",
+   "taste": {
+    "kind": "etc",
+    "sweet": 60,
+    "texture": 90,
+    "spicy": 0,
+    "purpose": "snack"
+   },
+   "summary": "말차 향이 진하고 단맛은 적당하다는 반응",
+   "summaryType": "reaction",
+   "mentionCount": 4,
+   "summaryAt": "2026-12-15T07:00:00+09:00",
+   "popularity": 0.5
+  },
+  {
+   "id": "s21",
+   "store": "emart24",
+   "name": "카라멜 쿠키 아이스크림",
+   "price": 2800,
+   "imageUrl": null,
+   "sourceUrl": "https://www.emart24.co.kr/",
+   "category": "icecream",
+   "firstSeenAt": "2026-12-08T07:00:00+09:00",
+   "promo": "2+1",
+   "taste": {
+    "kind": "etc",
+    "sweet": 90,
+    "texture": 70,
+    "spicy": 0,
+    "purpose": "snack"
+   },
+   "summary": "카라멜 시럽에 바삭한 쿠키 조각을 더한 콘",
+   "summaryType": "intro",
+   "mentionCount": 1,
+   "summaryAt": "2026-12-15T07:00:00+09:00",
+   "popularity": 0.45
+  },
+  {
+   "id": "s22",
+   "store": "emart24",
+   "name": "바닐라 슈크림 소보로",
+   "price": 2700,
+   "imageUrl": null,
+   "sourceUrl": "https://www.emart24.co.kr/",
+   "category": "bakery",
+   "firstSeenAt": "2026-12-13T07:00:00+09:00",
+   "promo": "1+1",
+   "taste": {
+    "kind": "bread",
+    "sweet": 80,
+    "texture": 60,
+    "spicy": 0,
+    "purpose": "snack"
+   },
+   "summary": "바삭한 소보로 속 슈크림이 넉넉해요",
+   "summaryType": "reaction",
+   "mentionCount": 7,
+   "summaryAt": "2026-12-15T07:00:00+09:00",
+   "popularity": 0.6
+  },
+  {
+   "id": "s23",
+   "store": "emart24",
+   "name": "초코 카스테라 모찌",
+   "price": 3200,
+   "imageUrl": null,
+   "sourceUrl": "https://www.emart24.co.kr/",
+   "category": "bakery",
+   "firstSeenAt": "2026-12-06T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "bread",
+    "sweet": 80,
+    "texture": 90,
+    "spicy": 0,
+    "purpose": "snack"
+   },
+   "summary": "촉촉한 카스테라에 쫀득함, 단맛은 중간",
+   "summaryType": "reaction",
+   "mentionCount": 5,
+   "summaryAt": "2026-12-15T07:00:00+09:00",
+   "popularity": 0.58
+  },
+  {
+   "id": "s24",
+   "store": "cu",
+   "name": "마라 크림 떡볶이",
+   "price": 3900,
+   "imageUrl": null,
+   "sourceUrl": "https://cu.bgfretail.com/",
+   "category": "lunchbox",
+   "firstSeenAt": "2026-12-12T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "rice",
+    "sweet": 40,
+    "texture": 75,
+    "spicy": 3,
+    "purpose": "both"
+   },
+   "summary": "마라 향에 크림을 더한 떡볶이, 얼얼함은 중간",
+   "summaryType": "reaction",
+   "mentionCount": 9,
+   "summaryAt": "2026-12-15T07:00:00+09:00",
+   "popularity": 0.62
+  }
+ ],
+ "ranking": [
+  {
+   "rank": 1,
+   "productId": "s03",
+   "delta": 2
+  },
+  {
+   "rank": 2,
+   "productId": "s01",
+   "delta": "new"
+  },
+  {
+   "rank": 3,
+   "productId": "s13",
+   "delta": -1
+  },
+  {
+   "rank": 4,
+   "productId": "s06",
+   "delta": 0
+  },
+  {
+   "rank": 5,
+   "productId": "s02",
+   "delta": 3
+  },
+  {
+   "rank": 6,
+   "productId": "s05",
+   "delta": "new"
+  },
+  {
+   "rank": 7,
+   "productId": "s08",
+   "delta": -2
+  },
+  {
+   "rank": 8,
+   "productId": "s04",
+   "delta": 1
+  },
+  {
+   "rank": 9,
+   "productId": "s11",
+   "delta": "new"
+  },
+  {
+   "rank": 10,
+   "productId": "s17",
+   "delta": -4
+  }
+ ],
+ "keywords": [
+  {
+   "word": "두바이",
+   "count": 412
+  },
+  {
+   "word": "말차",
+   "count": 286
+  },
+  {
+   "word": "불닭",
+   "count": 241
+  },
+  {
+   "word": "흑임자",
+   "count": 158
+  },
+  {
+   "word": "단짠",
+   "count": 133
+  },
+  {
+   "word": "1+1",
+   "count": 120
+  },
+  {
+   "word": "품절대란",
+   "count": 97
+  },
+  {
+   "word": "딸기",
+   "count": 88
+  }
+ ]
+}

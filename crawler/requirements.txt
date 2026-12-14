@@ -1,0 +1,1 @@
+# The crawler uses the Python standard library only (3.11+). Nothing to install.

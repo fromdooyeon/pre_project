@@ -1,0 +1,52 @@
+name: crawl
+
+on:
+  schedule:
+    - cron: "0 22 * * *"  # 07:00 KST — full run (products, promos, mentions, tags, summaries, ranking)
+    - cron: "0 9 * * *"   # 18:00 KST — products, mentions, tags for new products
+  workflow_dispatch:
+    inputs:
+      run:
+        description: morning (full) or evening (light)
+        type: choice
+        options: [morning, evening]
+        default: morning
+      dry_run:
+        description: crawl only, write nothing
+        type: boolean
+        default: false
+
+concurrency:
+  group: crawl
+  cancel-in-progress: false
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run the pipeline
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SITE_URL: ${{ secrets.SITE_URL }}
+          REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
+          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: |
+          RUN="${{ inputs.run }}"
+          if [ -z "$RUN" ]; then
+            if [ "${{ github.event.schedule }}" = "0 22 * * *" ]; then RUN=morning; else RUN=evening; fi
+          fi
+          ARGS="--run $RUN"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          python -m crawler.main $ARGS
