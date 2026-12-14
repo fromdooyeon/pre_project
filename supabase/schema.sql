@@ -126,7 +126,7 @@ insert into settings (key, value) values
 on conflict (key) do nothing;
 
 -- ---------------------------------------------------------------- read views for the web (anon)
-create or replace view web_products as
+create or replace view web_products with (security_invoker = on) as
 select p.id, p.store, p.name, p.price, p.image_url, p.source_url, p.category, p.first_seen_at,
        (select type from promos pr where pr.product_id = p.id and (pr.ends_on is null or pr.ends_on >= current_date) limit 1) as promo,
        t.kind, t.sweet, t.texture, t.spicy, t.purpose,
@@ -136,15 +136,15 @@ left join taste_tags t on t.product_id = p.id
 left join summaries s on s.product_id = p.id
 where p.status = 'published' and p.is_active and p.first_seen_at > now() - interval '30 days';
 
-create or replace view web_rankings as
+create or replace view web_rankings with (security_invoker = on) as
 select r.day, r.store, r.rank, r.score, r.delta, r.product_id
 from rankings r
 where r.day = (select max(day) from rankings);
 
-create or replace view web_keywords as
+create or replace view web_keywords with (security_invoker = on) as
 select word, count from keywords where day = (select max(day) from keywords) order by count desc limit 12;
 
-create or replace view web_meta as
+create or replace view web_meta with (security_invoker = on) as
 select value as last_updated_at from settings where key = 'last_updated_at';
 
 -- ---------------------------------------------------------------- row level security
@@ -172,6 +172,6 @@ create policy "public read settings" on settings for select using (key = 'last_u
 grant select on web_products, web_rankings, web_keywords, web_meta to anon;
 
 -- ---------------------------------------------------------------- housekeeping (call daily from the crawler)
-create or replace function purge_old_mention_bodies() returns void language sql as $$
+create or replace function purge_old_mention_bodies() returns void language sql set search_path = public as $$
   update mentions set body = null where body is not null and created_at < now() - interval '90 days';
 $$;
