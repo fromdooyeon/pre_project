@@ -139,7 +139,7 @@ export default function HomeView({ data }: { data: SiteData }) {
         </section>
         {data.sample && (
           <p className="muted section" style={{ margin: 0 }}>
-            지금 보이는 상품, 순위, 키워드는 예시 데이터예요. 수집 DB를 연결하면 실제 신상으로 바뀌어요.
+            지금은 12월 보도자료로 확인한 실제 신상을 보여드려요. 순위는 기사 언급 수 기준이고, 수집 DB를 연결하면 매일 두 번 자동으로 바뀌어요.
           </p>
         )}
       </div>
