@@ -15,7 +15,7 @@ import traceback
 import urllib.parse
 from typing import Optional
 
-from . import alerts, config, fallback, net, scoring, summarize, tagging
+from . import images, alerts, config, fallback, net, scoring, summarize, tagging
 from .matching import Candidate, match
 from .mentions import instagram, press, threads
 from .mentions.common import is_soldout
@@ -154,6 +154,29 @@ class Pipeline:
         self.db.insert("mentions", rows, returning=False)
         print(f"[mentions] stored {len(rows)} new, {sum(1 for r in rows if r['product_id'])} matched")
 
+    # ------------------------------------------------------------------ photos
+    def fill_images(self, limit: int = 40) -> None:
+        """Products without a photo get the store's press photo (og:image of a matched press article)."""
+        if self.dry:
+            return
+        since = iso(now() - dt.timedelta(days=config.NEW_WINDOW_DAYS))
+        prods = self.db.select("products", f"select=id,name,source_url,locked_fields&image_url=is.null&first_seen_at=gte.{urllib.parse.quote(since)}&status=neq.hidden&limit={limit}")
+        filled = 0
+        for p in prods:
+            if "image_url" in (p.get("locked_fields") or []):
+                continue
+            urls = [m["url"] for m in self.db.select("mentions", f"select=url&product_id=eq.{p['id']}&source=eq.press&status=eq.auto&order=posted_at.desc.nullslast&limit=3")]
+            src = p.get("source_url") or ""
+            if src and not any(h in src for h in ("bgfretail.com", "gsretail.com", "7-eleven.co.kr", "emart24.co.kr")):
+                urls.append(src)  # press/SNS-sourced product: its source is the article itself
+            for u in urls:
+                img = images.og_image(u)
+                if img:
+                    self.db.patch("products", f"id=eq.{p['id']}", {"image_url": img})
+                    filled += 1
+                    break
+        print(f"[images] {filled} of {len(prods)} products got a press photo")
+
     # ------------------------------------------------------------------ AI: tags and summaries
     def tag_and_summarize(self, summaries_too: bool) -> None:
         if self.dry:
@@ -231,6 +254,7 @@ class Pipeline:
                     except Exception as e:
                         self.problems.append(f"{store} 후보 저장: {e}")
         for step, fn in (("mentions", lambda: self.store_mentions(ments)),
+                         ("images", self.fill_images),
                          ("ai", lambda: self.tag_and_summarize(self.run == "morning")),
                          ("rank", self.rank if self.run == "morning" else (lambda: None))):
             try:

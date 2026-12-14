@@ -118,3 +118,12 @@ class Tagging(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class OgImageTest(unittest.TestCase):
+    def test_picks_og_image_and_skips_logos(self):
+        from crawler.images import og_image_from_html
+        html = '<head><meta property="og:image" content="https://cdn.x.kr/news/photo/202612/1_2.jpg"><meta name="twitter:image" content="https://cdn.x.kr/logo.png"></head>'
+        self.assertEqual(og_image_from_html(html), "https://cdn.x.kr/news/photo/202612/1_2.jpg")
+        self.assertIsNone(og_image_from_html('<meta property="og:image" content="https://x.kr/img/logo.png">'))
+        self.assertEqual(og_image_from_html("<meta content='//i.x.kr/a.jpg' property='og:image'/>"), "https://i.x.kr/a.jpg")
