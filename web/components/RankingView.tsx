@@ -1,7 +1,8 @@
 'use client';
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import Link from 'next/link';
-import { Delta, ProductPhoto, StoreChip, photoSrc } from './ui';
+import { Delta, ProductPhoto, StoreChip } from './ui';
+import { photoSrc } from '@/lib/photo';
 import { useReducedMotion } from '@/lib/client';
 import { won } from '@/lib/format';
 import { STORES, storeById } from '@/lib/stores';

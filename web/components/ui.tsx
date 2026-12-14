@@ -1,4 +1,5 @@
 'use client';
+import { photoSrc } from '@/lib/photo';
 // React ports of the 편의점 신상모아 design system components (window.ShinsangMoa in the design system).
 import { useEffect, useState, type ButtonHTMLAttributes, type CSSProperties, type ReactNode } from 'react';
 import Link from 'next/link';
@@ -66,10 +67,6 @@ export function MoaBubble({ pose = 'cheer', children }: { pose?: keyof typeof MO
 }
 
 /** an official product photo, with a calm placeholder if the store's server refuses or the photo is missing */
-/** Product photos load through our own server (/api/img/<id>), which fetches the official image
- *  from Seoul and caches it, so store CDNs that block other sites or other countries still show. */
-export const photoSrc = (p: { id: string; imageUrl: string | null }) => (p.imageUrl ? `/api/img/${encodeURIComponent(p.id)}` : null);
-
 export function ProductPhoto({ src, alt, className }: { src: string | null; alt: string; className?: string }) {
   const [failed, setFailed] = useState(false);
   if (!src || failed) return <span className="ph">상품 이미지</span>;
