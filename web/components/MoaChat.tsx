@@ -207,7 +207,7 @@ export default function MoaChat({ products, onClose }: { products: Product[]; on
             <Link href="/#reco" className="btn-link" onClick={onClose}>내 입맛 신상 보러 가기</Link>
             <div className="chat-done-row">
               <button type="button" className="chat-text-btn" onClick={() => setStep(4)}>← 이전 질문</button>
-              <button type="button" className="chat-text-btn" onClick={restart}>처음부터 다시</button>
+              <button type="button" className="chat-text-btn" onClick={restart}>다시 테스트하기</button>
               {onClose ? (
                 <button type="button" className="chat-text-btn" onClick={onClose}>닫기 ✕</button>
               ) : (
