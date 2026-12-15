@@ -4,10 +4,17 @@
 -- Guarded by a token kept in settings ('ingest_token'), which anon can't read.
 
 create or replace function sm_clean_name(n text) returns text language sql immutable as $$
-  select btrim(regexp_replace(regexp_replace(regexp_replace(coalesce(n,''),
+  select btrim(regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(coalesce(n,''),
     '^\s*([가-힣A-Za-z0-9]{1,6}\)\s*)+', ''),
     '\s*\d+(\.\d+)?\s*(ml|mL|ML|l|L|g|G|kg|KG|입|개입|매|p|P|구)(?![가-힣A-Za-z])', '', 'g'),
+    '\(\s*\)', '', 'g'),          -- "(4입)" -> "()" -> ""
+    '_[A-Z]$', ''),                    -- 7-Eleven's "_H" suffix
     '\s+', ' ', 'g'), ' -_/')
+$$;
+
+-- toiletries and household goods: not food, never shown
+create or replace function sm_is_household(n text) returns boolean language sql immutable as $$
+  select coalesce(n,'') ~ '(라이너|생리대|울날|팬티|락스|세제|로션|바세린|가그린|치약|칫솔|샴푸|린스|물티슈|휴지|마스크|건전지|면도|탈취|방향제|섬유유연|_H$)'
 $$;
 
 create or replace function sm_name_norm(n text) returns text language sql immutable as $$
@@ -25,15 +32,17 @@ $$;
 create or replace function sm_category(n text, section text) returns text language sql immutable as $$
   select case
     when section ~ '아이스크림' then 'icecream'
+    when n ~ '(맥주|하이볼|소주|와인|막걸리|위스키|칵테일|샴페인|사케|처음처럼|참이슬|칭따오|하얼빈|버드와이저|스텔라|페로니|까버네|멀롯|쉬라|샤르도네|알카|무알콜)' then 'etc'
     when section ~ '음료' and n !~ '(크래커|그래놀라)' then 'drink'
-    when n ~ '(아이스크림|아이스바|빙수|젤라또|파르페|콘아이스)' then 'icecream'
-    when n ~ '(맥주|하이볼|소주|와인|막걸리|위스키|칵테일|샴페인|사케)' then 'etc'
+    when n ~ '(아이스크림|아이스바|아이스볼|아이스쿠키|찰떡아이스|빙수|젤라또|파르페|콘아이스|싸만코|붕어싸|메로나|월드콘|밀크콘|초코콘)' then 'icecream'
     when n ~ '(라면|우동|짬뽕|짜장|파스타|국수|냉면|쫄면|볶음면|컵면|누들|불닭면|너구리|마라탕)' then 'noodle'
-    when n ~ '(샌드위치|버거|샌드|핫도그|토스트|브리또|또띠아|랩$)' then 'sandwich'
-    when n ~ '(도시락|김밥|삼각|주먹밥|덮밥|볶음밥|비빔밥|떡볶이|라볶이|죽|만두|치킨|밥|플래터|닭강정|피자)' then 'lunchbox'
-    when n ~ '(빵|케이크|케익|롤케|모찌|떡|쿠키|도넛|마카롱|푸딩|베이글|디저트|타르트|파이|카스테라|브라우니|슈크림|티라미수|마들렝|소보로|맘모스|머랭|보름달|팬케익|호빵|산도)' then 'bakery'
-    when n ~ '(과자|칩|스낵|팝콘|젤리|초콜릿|초코바|사탕|캔디|껌|크래커|프레첼|견과|아몬드|킷캣|솜사탕)' then 'snack'
-    when n ~ '(음료|커피|라떼|우유|주스|에이드|아이스티|밀크티|콜라|사이다|탄산|스무디|요구르트|두유|생수|아메리카노)' then 'drink'
+    when n ~ '(샌드위치|버거|핫도그|토스트|브리또|또띠아|랩$)' then 'sandwich'
+    when n ~ '(미니샌드|크림샌드)' then 'snack'
+    when n ~ '(샌드)' then 'sandwich'
+    when n ~ '(도시락|김밥|삼각|주먹밥|덮밥|볶음밥|비빔밥|떡볶이|라볶이|죽|만두|치킨|밥|플래터|닭강정|피자|고로케|크랩)' then 'lunchbox'
+    when n ~ '(빵|케이크|케익|롤케|모찌|떡|쿠키|도넛|마카롱|푸딩|베이글|디저트|타르트|파이|카스테라|브라우니|슈크림|티라미수|마들렝|소보로|맘모스|머랭|보름달|팬케익|호빵|산도|포카치아)' then 'bakery'
+    when n ~ '(과자|칩|스낵|팝콘|젤리|초콜릿|초코바|초코스틱|사탕|캔디|껌|크래커|프레첼|견과|아몬드|킷캣|솜사탕|오레오|자가비|감자스틱|치즈스틱|오란다|쥐포|오징어|육포|구운란|썬더|누룽지팝|말랑카우|카라무쵸|웨하스|비스킷|로아커|파티컵|계란이들었나바)' then 'snack'
+    when n ~ '(음료|커피|라떼|우유|주스|에이드|아이스티|밀크티|콜라|사이다|스프라이트|탄산|스무디|요구르트|두유|생수|아메리카노|콤부차|도라지차|녹차|보리차|팩$|캔$)' then 'drink'
     when section ~ '(간편식사|도시락|김밥|즉석)' then 'lunchbox'
     when section ~ '(과자|스낵)' then 'snack'
     when section ~ '(빵|베이커리|디저트)' then 'bakery'
@@ -61,6 +70,7 @@ begin
     nm := left(sm_display_name(raw), 80);
     cat := sm_category(sm_clean_name(raw), coalesce(it->>'section', ''));
     if cat = 'etc' and coalesce(it->>'section','') ~ '생활용품' then continue; end if;
+    if sm_is_household(raw) then continue; end if;
 
     insert into products (store, name, name_norm, price, image_url, source_url, category, raw_category, source_mode)
     values (p_store, nm, nn, nullif(it->>'price','')::int, it->>'image', coalesce(it->>'url', home), cat, it->>'section', 'web')

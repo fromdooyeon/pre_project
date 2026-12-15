@@ -76,7 +76,11 @@ async function collectCU() {
 }
 
 /* ---- 세븐일레븐 — open https://www.7-eleven.co.kr/product/bestdosirakList.asp
- * Fresh food with the 신상품 tag, plus the 신상품 tab of the promotions list. */
+ * 1) Fresh food (도시락·김밥 …) with the 신상품 tag on this page.
+ * 2) The whole 신상품 tab (pTab=8) of https://www.7-eleven.co.kr/product/presentList.asp,
+ *    read 10 at a time through listMoreAjax.asp like the site's "더보기" button (about 80 products).
+ *    Many of these have no photo yet (the site shows its default picture): they are kept with
+ *    image null, so the site shows "이미지 준비 중" until 7-Eleven adds one. */
 async function collectSeven() {
   for (let i = 0; i < 12; i++) {
     const before = document.querySelectorAll('li img[src*="/upload/product"]').length;
@@ -84,21 +88,47 @@ async function collectSeven() {
     await wait(1300);
     if (document.querySelectorAll('li img[src*="/upload/product"]').length === before) break;
   }
-  const read = (root, section) => [...root.querySelectorAll('li')]
+  const promoOf = (tags) => tags.find((t) => t === '1+1' || t === '2+1') || (tags.includes('할인') ? '할인' : '');
+  const fresh = [...document.querySelectorAll('li')]
     .filter((li) => li.querySelector('img[src*="/upload/product"]') && li.querySelector('.name'))
     .map((li) => ({ li, tags: [...li.querySelectorAll('[class*=tag] li')].map((t) => t.textContent.trim()) }))
     .filter((x) => x.tags.includes('신상품'))
     .map(({ li, tags }) => ({
       name: li.querySelector('.name').textContent.trim(),
-      section,
+      section: '간편식사',
       price: (li.querySelector('.price span')?.textContent || '').replace(/[^0-9]/g, ''),
       image: 'https://www.7-eleven.co.kr' + li.querySelector('img').getAttribute('src'),
-      promo: tags.find((t) => t === '1+1' || t === '2+1') || (tags.includes('할인') ? '할인' : ''),
+      promo: promoOf(tags),
     }));
-  const tab8 = new DOMParser().parseFromString(await fetch('/product/presentList.asp?pTab=8').then((r) => r.text()), 'text/html');
+
+  const post = (url, body) => fetch(url, { method: 'POST', body: new URLSearchParams(body), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }).then((r) => r.text());
+  const readTab = (html) => [...new DOMParser().parseFromString(`<ul>${html}</ul>`, 'text/html').querySelectorAll('a[href*="fncGoView"]')]
+    .map((a) => {
+      const li = a.closest('li');
+      // .name is cut short on long names; .txt_product holds the whole name
+      const name = (li.querySelector('.txt_product') || li.querySelector('.name'))?.textContent.trim();
+      const src = li.querySelector('.pic_product img')?.getAttribute('src') || '';
+      const tags = [...li.querySelectorAll('.tag_list_01 li')].map((t) => t.textContent.trim());
+      return name && {
+        name,
+        section: '',
+        price: (li.querySelector('.price span')?.textContent || '').replace(/[^0-9]/g, ''),
+        image: src.includes('/upload/product') ? 'https://www.7-eleven.co.kr' + src : null,
+        promo: promoOf(tags),
+      };
+    })
+    .filter(Boolean);
+  const tab = readTab(await post('/product/presentList.asp', { pTab: '8' }));
+  for (let page = 1; page <= 30; page++) {
+    const got = readTab(await post('/product/listMoreAjax.asp', { intPageSize: '10', intCurrPage: String(page), cateCd1: '', cateCd2: '', cateCd3: '', pTab: '8' }));
+    if (!got.length) break;
+    tab.push(...got);
+    await wait(300);
+  }
+
   const seen = new Set();
-  const items = [...read(document, '간편식사'), ...read(tab8, '')].filter((x) => !seen.has(x.image) && seen.add(x.image));
-  for (const it of items) it.image = await saveImage('seven', it.image);
+  const items = [...fresh, ...tab].filter((x) => x.name !== '디폴트 이미지' && !seen.has(x.name) && seen.add(x.name));
+  for (const it of items) if (it.image) it.image = await saveImage('seven', it.image);
   return ingest('seven', items);
 }
 
