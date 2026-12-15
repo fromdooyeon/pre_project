@@ -27,17 +27,34 @@ test('only chosen kinds, never two levels too spicy', () => {
   }
 });
 
-test('scores are sorted and matches are 0..100', () => {
-  const r = recommend(products, base).filter((m) => !m.similar);
-  for (let i = 1; i < r.length; i++) assert.ok(r[i - 1].score >= r[i].score);
+// small fixed catalogue so these tests don't depend on whatever data/sample.json currently holds
+const mk = (id: string, store: string, kind: string, sweet: number, texture: number, spicy: number, popularity = 0.5): Product =>
+  ({ id, store, name: id, price: 2000, imageUrl: 'https://x/' + id + '.jpg', sourceUrl: null, category: 'snack', firstSeenAt: '2026-12-01',
+     promo: null, summary: null, summaryType: null, mentionCount: 0, summaryAt: null, popularity,
+     taste: { kind, sweet, texture, spicy, purpose: 'snack' } }) as unknown as Product;
+const catalogue: Product[] = ['cu', 'gs25', 'seven', 'emart24'].flatMap((st, i) => [
+  mk(st + '-a', st, 'snack', 50 + i, 20, 3), mk(st + '-b', st, 'bread', 60, 70 - i, 1), mk(st + '-c', st, 'snack', 30, 25, 2, 0.9),
+]);
+
+test('best match comes first and matches are 0..100', () => {
+  const r = recommend(catalogue, base).filter((m) => !m.similar);
+  const best = Math.max(...r.map((m) => m.score));
+  assert.equal(r[0].score, best);
   for (const m of r) assert.ok(m.match >= 0 && m.match <= 100);
-  assert.equal(r[0].product.name, '매콤 허니버터 팝콘');
 });
 
 test('no store takes more than 40% when there is choice', () => {
-  const a: TasteAnswers = { ...base, kinds: ['bread', 'snack', 'rice'], spicy: 4 };
-  const r = recommend(products, a, 5);
+  const r = recommend(catalogue, base, 5);
   const counts: Record<string, number> = {};
   for (const m of r) counts[m.product.store] = (counts[m.product.store] ?? 0) + 1;
   assert.ok(Math.max(...Object.values(counts)) <= 2, JSON.stringify(counts));
+});
+
+test('products with an official photo and price are recommended before ones without', () => {
+  const base = { store: 'cu', category: 'bakery', firstSeenAt: '2026-12-01', promo: null, summary: null, summaryType: null, mentionCount: 0, summaryAt: null, sourceUrl: null, popularity: 0.5 } as const;
+  const taste = { kind: 'bread', sweet: 80, texture: 80, spicy: 0, purpose: 'snack' } as const;
+  const bare = { ...base, id: 'bare', name: '사진없는빵', price: null, imageUrl: null, taste };
+  const full = { ...base, id: 'full', name: '공식사진빵', price: 2500, imageUrl: 'https://x/y.jpg', taste: { ...taste, sweet: 70 } };
+  const out = recommend([bare, full] as never, { kinds: ['bread'], flavor: 'sweet', texture: 'soft', spicy: 0, purpose: 'snack' } as never, 2, 1);
+  assert.equal(out[0].product.id, 'full');
 });

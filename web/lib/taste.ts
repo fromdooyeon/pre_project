@@ -129,7 +129,8 @@ export function recommend(products: Product[], a: TasteAnswers, limit = 20, mini
       return {
         product: p,
         match: Math.round(100 * (0.75 * taste + 0.25 * purpose)),
-        score: 0.6 * taste + 0.2 * purpose + 0.2 * p.popularity,
+        // products with the store's official photo and price come first; ones missing them sink
+        score: 0.6 * taste + 0.2 * purpose + 0.2 * p.popularity - (p.imageUrl ? 0 : 0.3) - (p.price ? 0 : 0.1),
         similar: false,
       };
     })
