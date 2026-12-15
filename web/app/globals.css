@@ -176,7 +176,8 @@ a { color: var(--pink-strong); }
 .reco-close { position: absolute; top: 12px; right: 12px; min-height: 36px; padding: 0 12px; border: 0; border-radius: 999px; background: rgba(255,255,255,.85); color: var(--ink-sub); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
 .reco-close:hover { background: #fff; color: var(--ink); }
 .reco-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.reco-head { display: flex; align-items: center; gap: 10px; padding-right: 72px; }
+.reco-head { display: flex; align-items: center; gap: 10px; padding-right: 96px; }
+@media (max-width: 480px) { .reco-actions { grid-template-columns: 1fr; } .reco-actions .sm-btn-primary { order: -1; } }
 .reco-head img { width: 56px; height: 56px; }
 .reco-head small { display: block; font-size: 12px; font-weight: 700; color: var(--moa-green); }
 .reco-head strong { display: block; font-size: 18px; line-height: 24px; font-weight: 800; letter-spacing: -0.02em; }

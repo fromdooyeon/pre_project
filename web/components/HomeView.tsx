@@ -26,6 +26,11 @@ export default function HomeView({ data }: { data: SiteData }) {
   );
   const paged = usePaged(feed, `${store}|${cat}`);
   const picks = useMemo(() => (answers ? recommend(data.products, answers, 4, 2) : []), [answers, data.products]);
+  // back to the home screen as it was before the chatbot: drop the picks and go to the top
+  const backToStart = () => {
+    save(null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
   const pickStore = (s: StoreId) => {
     setStore((cur) => (cur === s ? 'all' : s));
   };
@@ -51,8 +56,8 @@ export default function HomeView({ data }: { data: SiteData }) {
 
         <section className="reco-box" id="reco" aria-label="내 입맛 추천">
           {answers && (
-            <button type="button" className="reco-close" aria-label="추천 닫고 처음으로" onClick={() => save(null)}>
-              닫기 ✕
+            <button type="button" className="reco-close" aria-label="이전 화면으로 돌아가기" onClick={backToStart}>
+              ← 이전 화면
             </button>
           )}
           <div className="reco-head">
@@ -70,8 +75,8 @@ export default function HomeView({ data }: { data: SiteData }) {
                 ))}
               </div>
               <div className="reco-actions">
-                <Button variant="primary" onClick={openMoa}>모아랑 다시 찾기</Button>
-                <Button variant="quiet" onClick={() => save(null)}>추천 닫기</Button>
+                <Button variant="quiet" onClick={backToStart}>← 이전 화면으로 돌아가기</Button>
+                <Button variant="primary" onClick={openMoa}>다시 테스트하기</Button>
               </div>
             </>
           ) : (
