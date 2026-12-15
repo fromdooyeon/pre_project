@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { CategoryChip, ProductCard, StoreChip } from './ui';
+import { PageSizePicker, Pagination, usePaged } from './Pagination';
 import { useLikes } from '@/lib/client';
 import { CATEGORIES, categoryName } from '@/lib/categories';
 import { STORES, storeById } from '@/lib/stores';
@@ -37,6 +38,7 @@ export function SearchView({ products }: { products: Product[] }) {
       return [p.name, storeById(p.store).name, categoryName(p.category), p.summary ?? ''].some((t) => norm(t).includes(n));
     });
   }, [products, q, store, cat]);
+  const paged = usePaged(results, `${q}|${store}|${cat}`);
 
   const commit = (v: string) => {
     const t = v.trim();
@@ -79,16 +81,22 @@ export function SearchView({ products }: { products: Product[] }) {
           <CategoryChip key={c.id} selected={cat === c.id} onClick={() => setCat(c.id)}>{c.name}</CategoryChip>
         ))}
       </div>
-      <p className="muted section" style={{ margin: 0 }} aria-live="polite">{results.length}개</p>
+      <div className="section section-head" style={{ margin: 0, alignItems: 'center' }} ref={paged.top}>
+        <p className="muted" style={{ margin: 0 }} aria-live="polite">{results.length}개</p>
+        {results.length > 10 && <PageSizePicker size={paged.size} setSize={paged.setSize} />}
+      </div>
       {results.length === 0 ? (
         <div className="empty">
           <img src="/brand/moa-search.png" alt="" />
           찾는 신상이 아직 없어요. 다른 이름으로 검색해 볼래요?
         </div>
       ) : (
-        <div className="feed-grid section" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: '24px 12px' }}>
-          {results.map((p) => <ProductCard key={p.id} product={p} />)}
-        </div>
+        <>
+          <div className="feed-grid paged-grid section">
+            {paged.visible.map((p) => <ProductCard key={p.id} product={p} />)}
+          </div>
+          <Pagination page={paged.page} pageCount={paged.pageCount} total={paged.total} size={paged.size} goTo={paged.goTo} />
+        </>
       )}
     </div>
   );

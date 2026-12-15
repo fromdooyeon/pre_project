@@ -1,5 +1,6 @@
 'use client';
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
+import { PageSizePicker, Pagination, usePaged } from './Pagination';
 import { CategoryChip, ProductCard, RankList, RankTicker, StoreChip, Button } from './ui';
 import { openMoa } from './ChatLauncher';
 import { useTaste } from '@/lib/client';
@@ -11,8 +12,6 @@ import type { CategoryId, SiteData, StoreId } from '@/lib/types';
 export default function HomeView({ data }: { data: SiteData }) {
   const [store, setStore] = useState<StoreId | 'all'>('all');
   const [cat, setCat] = useState<CategoryId | 'all'>('all');
-  const [page, setPage] = useState(0);
-  const pager = useRef<HTMLDivElement>(null);
   const { answers, save } = useTaste();
 
   const counts = useMemo(() => {
@@ -25,16 +24,10 @@ export default function HomeView({ data }: { data: SiteData }) {
     () => data.products.filter((p) => (store === 'all' || p.store === store) && (cat === 'all' || p.category === cat)),
     [data.products, store, cat],
   );
-  const pages = useMemo(() => {
-    const out = [];
-    for (let i = 0; i < feed.length; i += 4) out.push(feed.slice(i, i + 4));
-    return out;
-  }, [feed]);
+  const paged = usePaged(feed, `${store}|${cat}`);
   const picks = useMemo(() => (answers ? recommend(data.products, answers, 4, 2) : []), [answers, data.products]);
   const pickStore = (s: StoreId) => {
     setStore((cur) => (cur === s ? 'all' : s));
-    setPage(0);
-    pager.current?.scrollTo({ left: 0 });
   };
 
   return (
@@ -87,15 +80,16 @@ export default function HomeView({ data }: { data: SiteData }) {
         </section>
 
         <section aria-labelledby="feed-title" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <div className="section-head section" style={{ marginBottom: 0 }}>
+          <div className="section-head section" style={{ marginBottom: 0, alignItems: 'center' }} ref={paged.top}>
             <h2 id="feed-title">
               이번 주 신상 <span style={{ color: 'var(--pink-strong)', fontSize: 14 }}>{feed.length}개</span>
             </h2>
+            <PageSizePicker size={paged.size} setSize={paged.setSize} />
           </div>
           <div className="scroll-x" role="group" aria-label="카테고리">
             <CategoryChip selected={cat === 'all'} onClick={() => setCat('all')}>전체</CategoryChip>
             {CATEGORIES.map((c) => (
-              <CategoryChip key={c.id} selected={cat === c.id} onClick={() => { setCat(c.id); setPage(0); pager.current?.scrollTo({ left: 0 }); }}>
+              <CategoryChip key={c.id} selected={cat === c.id} onClick={() => setCat(c.id)}>
                 {c.name}
               </CategoryChip>
             ))}
@@ -108,40 +102,12 @@ export default function HomeView({ data }: { data: SiteData }) {
             </div>
           ) : (
             <>
-              <div className="mobile-only">
-                <div
-                  className="pager"
-                  ref={pager}
-                  onScroll={(e) => {
-                    const el = e.currentTarget;
-                    const w = el.firstElementChild ? (el.firstElementChild as HTMLElement).offsetWidth + 16 : el.clientWidth;
-                    setPage(Math.round(el.scrollLeft / w));
-                  }}
-                >
-                  {pages.map((pg, k) => (
-                    <div key={k} className="pager-page" aria-label={`${k + 1} / ${pages.length}쪽`}>
-                      {pg.map((p) => (
-                        <ProductCard key={p.id} product={p} />
-                      ))}
-                    </div>
-                  ))}
-                </div>
-                {pages.length > 1 && (
-                  <div className="dots" aria-hidden="true">
-                    {pages.map((_, k) => (
-                      <i key={k} className={k === Math.min(page, pages.length - 1) ? 'on' : undefined} />
-                    ))}
-                    <span>
-                      {Math.min(page, pages.length - 1) + 1} / {pages.length}
-                    </span>
-                  </div>
-                )}
-              </div>
-              <div className="feed-grid desktop-only">
-                {feed.map((p) => (
+              <div className="feed-grid paged-grid">
+                {paged.visible.map((p) => (
                   <ProductCard key={p.id} product={p} />
                 ))}
               </div>
+              <Pagination page={paged.page} pageCount={paged.pageCount} total={paged.total} size={paged.size} goTo={paged.goTo} />
             </>
           )}
         </section>
