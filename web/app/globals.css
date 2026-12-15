@@ -352,3 +352,54 @@ a { color: var(--pink-strong); }
 .pg-gap { min-width: 20px; text-align: center; color: var(--ink-sub); font-weight: 700; }
 .pg-info { margin: 0; font-size: 12px; font-weight: 600; color: var(--ink-sub); }
 @media (max-width: 480px) { .pg-arrow span { display: none; } .pg-num, .pg-arrow { min-width: 36px; height: 36px; padding: 0 6px; } .page-size button { padding: 0 9px; } }
+
+/* hover: colour changes as soon as the mouse is over something clickable.
+   Only for a real mouse (hover + fine pointer), so a tap on a phone doesn't leave a colour stuck on. */
+.sm-btn, .sm-chip, .sm-opt, .sm-like, .sm-ticker, .kw, .desk-nav a, .search-btn, .icon-btn, .tabbar a, .btn-link, .like-btn,
+.rank-top, .chat-text-btn, .reco-close, .page-size button, .pg-num, .pg-arrow, .moa-fab,
+.sm-card-name a, .sm-card-link, .site-footer a, .site-header-in .logo {
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease, transform 250ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.sm-card-img img { transition: transform 320ms ease; }
+@media (hover: hover) and (pointer: fine) {
+  .sm-btn:hover { border-color: var(--pink); color: var(--pink-strong); background: var(--pink-tint); }
+  .sm-btn-primary:hover { background: #b00065; border-color: #b00065; color: var(--on-pink); box-shadow: 0 6px 16px rgba(209, 0, 120, 0.25); }
+  .sm-btn-ghost:hover { background: var(--pink-tint); border-color: transparent; }
+  .btn-link:hover { background: #b00065; box-shadow: 0 6px 16px rgba(209, 0, 120, 0.25); color: #fff; }
+
+  .sm-chip:hover { border-color: var(--pink); background: var(--pink-tint); color: var(--pink-strong); }
+  .sm-store-menu-lg .sm-chip:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
+  .sm-opt:hover { border-color: var(--pink); background: var(--pink-tint); }
+  .kw:hover { border-color: var(--pink); color: var(--pink-strong); background: var(--pink-tint); }
+  .sm-ticker:hover { border-color: var(--pink); background: var(--pink-tint); }
+
+  .desk-nav a:hover { color: var(--pink-strong); background: var(--pink-tint); border-radius: 999px; }
+  .search-btn:hover, .icon-btn:hover { background: var(--pink-tint); color: var(--pink-strong); }
+  .tabbar a:hover { color: var(--pink-strong); }
+  .site-header-in .logo:hover { opacity: 0.85; }
+  .site-footer a:hover { color: var(--pink-strong); }
+
+  /* product cards: the photo zooms a little and the name turns pink */
+  .sm-card:hover .sm-card-img img { transform: scale(1.04); }
+  .sm-card:hover .sm-card-name a, .sm-card-name a:hover { color: var(--pink-strong) !important; }
+  .sm-card-link:hover { color: #b00065; }
+  .sm-like:hover { transform: scale(1.08); box-shadow: var(--shadow-lift); }
+  .like-btn:hover { border-color: var(--pink); background: var(--pink-tint); }
+
+  /* rankings */
+  .sm-ranklist li:hover { background: var(--pink-tint); }
+  .sm-ranklist li:hover .sm-name { color: var(--pink-strong) !important; }
+  .rank-row:hover { background: var(--pink-tint); }
+  .rank-row:hover .name { color: var(--pink-strong); }
+  .rank-top:hover { border-color: var(--pink); box-shadow: var(--shadow-lift); }
+
+  .page-size button:hover:not([aria-pressed="true"]) { color: var(--pink-strong); background: rgba(255, 255, 255, 0.6); }
+  .pg-num:hover:not([aria-current="page"]) { background: var(--pink-tint); color: var(--pink-strong); }
+  .pg-arrow:hover:not(:disabled) { border-color: var(--pink); color: var(--pink-strong); background: var(--pink-tint); }
+  .pg-num[aria-current="page"]:hover { background: #b00065; }
+  .moa-fab:hover { transform: scale(1.06); box-shadow: 0 10px 28px rgba(209, 0, 120, 0.28); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sm-card-img img { transition: none; }
+  .sm-card:hover .sm-card-img img, .sm-store-menu-lg .sm-chip:hover, .sm-like:hover, .moa-fab:hover { transform: none; }
+}
