@@ -211,6 +211,8 @@ a { color: var(--pink-strong); }
 /* little tail pointing down at Moa */
 .moa-tip::after { content: ''; position: absolute; right: 26px; bottom: -8px; width: 14px; height: 14px; background: var(--bg); border-right: 1.5px solid var(--line); border-bottom: 1.5px solid var(--line); transform: rotate(45deg); }
 @media (min-width: 1024px) { .moa-tip { right: 24px; bottom: 104px; } }
+/* phones: the home screen already has its own 입맛 찾기 card, so the bubble would only cover it */
+@media (max-width: 1023px) { .moa-tip.on-home { display: none; } }
 @media (prefers-reduced-motion: reduce) { .moa-tip, .moa-fab img { animation: none; } }
 @media (min-width: 1024px) { .moa-fab { bottom: 24px; right: 24px; } }
 

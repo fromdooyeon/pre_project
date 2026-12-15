@@ -58,7 +58,7 @@ export default function ChatLauncher({ products }: { products: Product[] }) {
   return (
     <>
       {!open && tip && (
-        <div className="moa-tip" role="status">
+        <div className={path === '/' ? 'moa-tip on-home' : 'moa-tip'} role="status">
           <button type="button" className="moa-tip-close" aria-label="말풍선 닫기" onClick={closeTip}>×</button>
           <span className="moa-tip-name">모아</span>
           <p>
