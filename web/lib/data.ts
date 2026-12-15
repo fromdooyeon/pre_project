@@ -78,6 +78,9 @@ async function fromSupabase(): Promise<SiteData> {
     summaryAt: r.summary_at,
     popularity: scoreById.has(r.id) ? scoreById.get(r.id)! / maxScore : 0.5 * ((r.mention_count ?? 0) / maxMentions),
   }));
+  // products with an official photo first (newest first within each group); ones the store
+  // hasn't put a photo up for yet go to the end so they don't fill the top of the list
+  products.sort((a, b) => Number(!a.imageUrl) - Number(!b.imageUrl));
   const byId = new Map(products.map((p) => [p.id, p]));
   const ranking: RankEntry[] = ranks
     .filter((r) => byId.has(r.product_id))
