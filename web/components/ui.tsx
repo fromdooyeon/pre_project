@@ -1,5 +1,5 @@
 'use client';
-import { photoSrc } from '@/lib/photo';
+import { photoSrc, sourceLabel } from '@/lib/photo';
 // React ports of the 편의점 신상모아 design system components (window.ShinsangMoa in the design system).
 import { useEffect, useState, type ButtonHTMLAttributes, type CSSProperties, type ReactNode } from 'react';
 import Link from 'next/link';
@@ -115,7 +115,7 @@ export function ProductCard({ product: p, match }: { product: Product; match?: n
       {p.summary && <p className="sm-card-sum">{p.summary}</p>}
       {p.sourceUrl && (
         <a className="sm-card-link" href={p.sourceUrl} target="_blank" rel="noopener noreferrer" onClick={() => sendEvent(p.id, 'outlink')}>
-          {store.name} 공식 홈페이지에서 보기 ↗
+          {sourceLabel(p.sourceUrl, store.name)}에서 보기 ↗
         </a>
       )}
       {match !== undefined && match >= 70 && <span className="sm-card-match">내 입맛 {match}% 일치</span>}

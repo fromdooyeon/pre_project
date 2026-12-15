@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { SiteHeader } from '@/components/Chrome';
 import { OutLink, TasteMatch, ViewTracker } from '@/components/DetailParts';
 import { Badge, LikeButton, ProductCard, ProductPhoto } from '@/components/ui';
-import { photoSrc } from '@/lib/photo';
+import { photoSrc, sourceLabel } from '@/lib/photo';
 import { getProduct } from '@/lib/data';
 import { categoryName } from '@/lib/categories';
 import { isNew, updatedLabel, won } from '@/lib/format';
@@ -109,7 +109,7 @@ export default async function ProductPage({ params }: Params) {
             <p className="muted" style={{ margin: 0, lineHeight: '17px' }}>
               출처:{' '}
               {p.sourceUrl ? (
-                <OutLink id={p.id} href={p.sourceUrl}>{store.name} 공식 홈페이지 ↗</OutLink>
+                <OutLink id={p.id} href={p.sourceUrl}>{sourceLabel(p.sourceUrl, store.name)} ↗</OutLink>
               ) : (
                 `${store.name} 보도자료 · 공식 SNS`
               )}{' '}

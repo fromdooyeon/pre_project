@@ -140,6 +140,7 @@ async function collectSeven() {
 }
 
 /* ---- 이마트24 — open https://emart24.co.kr/goods/pl
+ * Each product links to the store's list searched by its name (the site has no product pages).
  * Items whose NEW label is shown (the site hides it with opacity:0 on the others). */
 async function collectEmart24() {
   const items = [];
@@ -152,8 +153,11 @@ async function collectEmart24() {
         const tag = e.querySelector('.itemTit .floatL');
         if (!(tag && /NEW/.test(tag.textContent) && !/opacity:\s*0/.test(tag.getAttribute('style') || ''))) continue;
         const promo = (e.querySelector('.itemTit .floatR')?.textContent || '').trim();
+        const name = e.querySelector('.itemtitle a')?.textContent.trim();
         items.push({
-          name: e.querySelector('.itemtitle a')?.textContent.trim(),
+          name,
+          // 이마트24 has no product pages: this opens its own list filtered to this one product
+          url: name ? `https://emart24.co.kr${base}?search=${encodeURIComponent(name)}` : undefined,
           section: base === '/goods/ff' ? '간편식사' : '',
           price: (e.querySelector('.price')?.textContent || '').replace(/[^0-9]/g, ''),
           image: e.querySelector('.itemSpImg img')?.getAttribute('src'),
