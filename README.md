@@ -13,7 +13,9 @@ GS25 · CU · 세븐일레븐 · 이마트24의 신상품을 하루 두 번 모�
 | `web/` | Next.js(App Router, TypeScript) 사이트. 홈 · 상품 상세 · 주간 랭킹 · 검색 · 찜 · 입맛 챗봇 · 관리자(`/admin`) · API(`/api/events`, `/api/revalidate`) |
 | `crawler/` | Python 수집기(표준 라이브러리만 사용). 4사 크롤러, 행사, 보도자료·인스타그램·스레드 언급, 상품 매칭, LLM 입맛 태깅·한 줄 요약, 인기 점수·TOP10·키워드 |
 | `supabase/schema.sql` | PostgreSQL 스키마, 사이트용 읽기 전용 뷰, 행 단위 보안 |
-| `.github/workflows/` | `crawl.yml` 매일 07:00·18:00(KST) 자동 수집, `ci.yml` 테스트·타입 검사·빌드 |
+| `supabase/ingest.sql` | 한국 PC 브라우저 수집기가 신상을 넣는 입구(`ingest_products`, 토큰 필요) |
+| `collector/store_collector.js` | CU·세븐일레븐·이마트24 공식 사이트 신상 수집 스크립트 (매일 10:00·16:00, 운영자 PC의 Claude 데스크톱 앱 브라우저에서 실행) |
+| `.github/workflows/` | `crawl.yml` 매일 10:00·16:00(KST) 자동 수집, `ci.yml` 테스트·타입 검사·빌드 |
 
 ## 바로 실행 (키 없이)
 

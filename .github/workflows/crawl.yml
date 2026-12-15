@@ -2,8 +2,8 @@ name: crawl
 
 on:
   schedule:
-    - cron: "0 22 * * *"  # 07:00 KST — full run (products, promos, mentions, tags, summaries, ranking)
-    - cron: "0 9 * * *"   # 18:00 KST — products, mentions, tags for new products
+    - cron: "0 1 * * *"   # 10:00 KST — full run (products, promos, mentions, tags, summaries, ranking)
+    - cron: "0 7 * * *"   # 16:00 KST — products, mentions, tags for new products
   workflow_dispatch:
     inputs:
       run:
@@ -45,7 +45,7 @@ jobs:
         run: |
           RUN="${{ inputs.run }}"
           if [ -z "$RUN" ]; then
-            if [ "${{ github.event.schedule }}" = "0 22 * * *" ]; then RUN=morning; else RUN=evening; fi
+            if [ "${{ github.event.schedule }}" = "0 1 * * *" ]; then RUN=morning; else RUN=evening; fi
           fi
           ARGS="--run $RUN"
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi

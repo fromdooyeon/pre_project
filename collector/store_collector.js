@@ -1,0 +1,111 @@
+/*
+ * 편의점 신상모아 — store collector (runs in a browser on a computer in Korea).
+ *
+ * The stores' sites only answer Korean addresses, so this runs in the Claude desktop app's
+ * built-in browser on the operator's computer, twice a day (10:00 and 16:00 KST, a scheduled task).
+ * Open the store page named in each block, run that block in the page, and it posts the store's
+ * new products (name, price, official thumbnail, promo) to Supabase `ingest_products`.
+ *
+ * INGEST_TOKEN: settings.ingest_token in Supabase (not in this repo). ANON_KEY: the public anon key.
+ */
+const SUPABASE = 'https://pxutktzpbcczoacloris.supabase.co';
+const ANON_KEY = '<SUPABASE_ANON_KEY>';
+const INGEST_TOKEN = '<INGEST_TOKEN>';
+
+async function ingest(store, items) {
+  const res = await fetch(`${SUPABASE}/rest/v1/rpc/ingest_products`, {
+    method: 'POST',
+    headers: { apikey: ANON_KEY, Authorization: `Bearer ${ANON_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ p_token: INGEST_TOKEN, p_store: store, p_items: items }),
+  });
+  return { status: res.status, body: await res.text() };
+}
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/* ---- CU — open https://cu.bgfretail.com/product/product.do?category=product&depth2=4&sf=N
+ * Items carrying the NEW tag; newest first, stops at the first page without NEW. */
+async function collectCU() {
+  const SEC = { 10: '간편식사', 20: '즉석조리', 30: '과자류', 40: '아이스크림', 50: '식품', 60: '음료' };
+  const items = [];
+  for (const cat of Object.keys(SEC)) {
+    for (let page = 1; page <= 10; page++) {
+      const body = `pageIndex=${page}&searchMainCategory=${cat}&searchSubCategory=&listType=1&searchCondition=setA&searchUseYn=&gdIdx=0&codeParent=${cat}&user_id=&search1=&search2=&searchKeyword=`;
+      const html = await fetch('/product/productAjax.do', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8', 'X-Requested-With': 'XMLHttpRequest' }, body }).then((r) => r.text());
+      const d = new DOMParser().parseFromString(html, 'text/html');
+      const lis = [...d.querySelectorAll('li.prod_list')];
+      let fresh = 0;
+      for (const li of lis) {
+        if (!li.querySelector('.tag .new')) continue;
+        fresh++;
+        const id = (li.querySelector('[onclick*="view("]')?.getAttribute('onclick').match(/\d+/) || [])[0];
+        const badge = li.querySelector('.badge span')?.className || '';
+        items.push({
+          name: li.querySelector('.name p')?.textContent.trim(),
+          section: SEC[cat],
+          price: (li.querySelector('.price strong')?.textContent || '').replace(/[^0-9]/g, ''),
+          image: 'https:' + li.querySelector('img.prod_img')?.getAttribute('src'),
+          promo: badge.includes('plus1') ? '1+1' : badge.includes('plus2') ? '2+1' : '',
+          url: id ? `https://cu.bgfretail.com/product/view.do?category=product&gdIdx=${id}` : undefined,
+        });
+      }
+      if (!lis.length || !fresh) break;
+      await wait(500);
+    }
+  }
+  // the NEW tag stays on for weeks; send the most recent 250 at most
+  return ingest('cu', items.slice(0, 250));
+}
+
+/* ---- 세븐일레븐 — open https://www.7-eleven.co.kr/product/bestdosirakList.asp
+ * Fresh food with the 신상품 tag, plus the 신상품 tab of the promotions list. */
+async function collectSeven() {
+  for (let i = 0; i < 12; i++) {
+    const before = document.querySelectorAll('li img[src*="/upload/product"]').length;
+    try { fncMore(''); } catch { break; }
+    await wait(1300);
+    if (document.querySelectorAll('li img[src*="/upload/product"]').length === before) break;
+  }
+  const read = (root, section) => [...root.querySelectorAll('li')]
+    .filter((li) => li.querySelector('img[src*="/upload/product"]') && li.querySelector('.name'))
+    .map((li) => ({ li, tags: [...li.querySelectorAll('[class*=tag] li')].map((t) => t.textContent.trim()) }))
+    .filter((x) => x.tags.includes('신상품'))
+    .map(({ li, tags }) => ({
+      name: li.querySelector('.name').textContent.trim(),
+      section,
+      price: (li.querySelector('.price span')?.textContent || '').replace(/[^0-9]/g, ''),
+      image: 'https://www.7-eleven.co.kr' + li.querySelector('img').getAttribute('src'),
+      promo: tags.find((t) => t === '1+1' || t === '2+1') || (tags.includes('할인') ? '할인' : ''),
+    }));
+  const tab8 = new DOMParser().parseFromString(await fetch('/product/presentList.asp?pTab=8').then((r) => r.text()), 'text/html');
+  const seen = new Set();
+  const items = [...read(document, '간편식사'), ...read(tab8, '')].filter((x) => !seen.has(x.image) && seen.add(x.image));
+  return ingest('seven', items);
+}
+
+/* ---- 이마트24 — open https://emart24.co.kr/goods/pl
+ * Items whose NEW label is shown (the site hides it with opacity:0 on the others). */
+async function collectEmart24() {
+  const items = [];
+  for (const base of ['/goods/pl', '/goods/ff', '/goods/event']) {
+    for (let p = 1; p <= 70; p++) {
+      const d = new DOMParser().parseFromString(await fetch(`${base}?page=${p}`).then((r) => r.text()), 'text/html');
+      const wraps = [...d.querySelectorAll('.itemWrap')];
+      if (!wraps.length) break;
+      for (const e of wraps) {
+        const tag = e.querySelector('.itemTit .floatL');
+        if (!(tag && /NEW/.test(tag.textContent) && !/opacity:\s*0/.test(tag.getAttribute('style') || ''))) continue;
+        const promo = (e.querySelector('.itemTit .floatR')?.textContent || '').trim();
+        items.push({
+          name: e.querySelector('.itemtitle a')?.textContent.trim(),
+          section: base === '/goods/ff' ? '간편식사' : '',
+          price: (e.querySelector('.price')?.textContent || '').replace(/[^0-9]/g, ''),
+          image: e.querySelector('.itemSpImg img')?.getAttribute('src'),
+          promo: promo === '1+1' || promo === '2+1' ? promo : promo === '세일' ? '할인' : '',
+        });
+      }
+      await wait(300);
+    }
+  }
+  const seen = new Set();
+  return ingest('emart24', items.filter((x) => x.image && !seen.has(x.image) && seen.add(x.image)));
+}

@@ -57,7 +57,7 @@ export default function RankingView({ ranking, byStore, keywords }: { ranking: R
     <div style={{ maxWidth: 720, margin: '0 auto' }}>
       <Reveal as="div" style={{ padding: '18px 16px 12px', display: 'flex', flexDirection: 'column', gap: 4 }}>
         <h1 style={{ margin: 0, fontSize: 24, lineHeight: '32px', fontWeight: 800, letterSpacing: '-0.02em' }}>이번 주 인기 신상 TOP10</h1>
-        <span className="muted" style={{ lineHeight: '17px' }}>최근 30일 출시 신상 · 최근 7일 SNS·기사·사이트 반응 기준 · 매일 07:00 갱신</span>
+        <span className="muted" style={{ lineHeight: '17px' }}>최근 30일 출시 신상 · 최근 7일 SNS·기사·사이트 반응 기준 · 매일 10:00 갱신</span>
       </Reveal>
 
       <Reveal delay={80} style={{ padding: '4px 16px' }}>

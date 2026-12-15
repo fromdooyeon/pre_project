@@ -1,4 +1,4 @@
-"""편의점 신상모아 collection pipeline. Runs twice a day from GitHub Actions (07:00 and 18:00 KST).
+"""편의점 신상모아 collection pipeline. Runs twice a day from GitHub Actions (10:00 and 16:00 KST).
 
     python -m crawler.main --run morning   # everything: products, promos, mentions, tags, summaries, ranking
     python -m crawler.main --run evening   # products, mentions, tags for new products, revalidate
@@ -156,7 +156,9 @@ class Pipeline:
 
     # ------------------------------------------------------------------ photos
     def fill_images(self, limit: int = 40) -> None:
-        """Products without a photo get the store's press photo (og:image of a matched press article)."""
+        """Products without a photo get the store's press photo (og:image of a matched press article).
+        Not run by default: the site shows only the stores' own product thumbnails (collected in Korea
+        by collector/store_collector.js). Kept for manual use."""
         if self.dry:
             return
         since = iso(now() - dt.timedelta(days=config.NEW_WINDOW_DAYS))
@@ -254,7 +256,6 @@ class Pipeline:
                     except Exception as e:
                         self.problems.append(f"{store} 후보 저장: {e}")
         for step, fn in (("mentions", lambda: self.store_mentions(ments)),
-                         ("images", self.fill_images),
                          ("ai", lambda: self.tag_and_summarize(self.run == "morning")),
                          ("rank", self.rank if self.run == "morning" else (lambda: None))):
             try:
