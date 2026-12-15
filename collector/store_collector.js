@@ -22,6 +22,25 @@ async function ingest(store, items) {
 }
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
+/* Some store image hosts (세븐일레븐) answer Korean addresses only: fetch the thumbnail here and
+ * keep a copy in the public 'product-images' bucket (Supabase edge function store-image). */
+async function saveImage(store, src) {
+  try {
+    const b = await fetch(src).then((r) => (r.ok ? r.blob() : null));
+    if (!b || !/^image\//.test(b.type)) return src;
+    const data = await new Promise((res) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1]); fr.readAsDataURL(b); });
+    const key = (src.split('/upload/product/')[1] || src.split('/').pop()).replace(/\//g, '_');
+    const r = await fetch(`${SUPABASE}/functions/v1/store-image`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: ANON_KEY, Authorization: `Bearer ${ANON_KEY}` },
+      body: JSON.stringify({ token: INGEST_TOKEN, store, key, type: b.type, data }),
+    });
+    return r.ok ? (await r.json()).url || src : src;
+  } catch {
+    return src;
+  }
+}
+
 /* ---- CU — open https://cu.bgfretail.com/product/product.do?category=product&depth2=4&sf=N
  * Items carrying the NEW tag; newest first, stops at the first page without NEW. */
 async function collectCU() {
@@ -79,6 +98,7 @@ async function collectSeven() {
   const tab8 = new DOMParser().parseFromString(await fetch('/product/presentList.asp?pTab=8').then((r) => r.text()), 'text/html');
   const seen = new Set();
   const items = [...read(document, '간편식사'), ...read(tab8, '')].filter((x) => !seen.has(x.image) && seen.add(x.image));
+  for (const it of items) it.image = await saveImage('seven', it.image);
   return ingest('seven', items);
 }
 
