@@ -88,6 +88,11 @@ async function collectSeven() {
     await wait(1300);
     if (document.querySelectorAll('li img[src*="/upload/product"]').length === before) break;
   }
+  // each product's own page: fresh food → bestdosirakView.asp, 신상품 tab → presentView.asp
+  const viewUrl = (page, li) => {
+    const id = (li.querySelector('a[href*="fncGoView"]')?.getAttribute('href').match(/'(\d+)'/) || [])[1];
+    return id ? `https://www.7-eleven.co.kr/product/${page}.asp?pCd=${id}` : undefined;
+  };
   const promoOf = (tags) => tags.find((t) => t === '1+1' || t === '2+1') || (tags.includes('할인') ? '할인' : '');
   const fresh = [...document.querySelectorAll('li')]
     .filter((li) => li.querySelector('img[src*="/upload/product"]') && li.querySelector('.name'))
@@ -95,6 +100,7 @@ async function collectSeven() {
     .filter((x) => x.tags.includes('신상품'))
     .map(({ li, tags }) => ({
       name: li.querySelector('.name').textContent.trim(),
+      url: viewUrl('bestdosirakView', li),
       section: '간편식사',
       price: (li.querySelector('.price span')?.textContent || '').replace(/[^0-9]/g, ''),
       image: 'https://www.7-eleven.co.kr' + li.querySelector('img').getAttribute('src'),
@@ -111,6 +117,7 @@ async function collectSeven() {
       const tags = [...li.querySelectorAll('.tag_list_01 li')].map((t) => t.textContent.trim());
       return name && {
         name,
+        url: viewUrl('presentView', li),
         section: '',
         price: (li.querySelector('.price span')?.textContent || '').replace(/[^0-9]/g, ''),
         image: src.includes('/upload/product') ? 'https://www.7-eleven.co.kr' + src : null,

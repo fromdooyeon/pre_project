@@ -77,6 +77,8 @@ begin
     on conflict (store, name_norm) do update
       set last_seen_at = now(), is_active = true,
           price = coalesce(excluded.price, products.price),
+          -- a product's own page on the store site replaces the store's home page
+          source_url = case when excluded.source_url is distinct from home then excluded.source_url else products.source_url end,
           image_url = case when 'image_url' = any(products.locked_fields) then products.image_url else coalesce(excluded.image_url, products.image_url) end
     returning id, (xmax = 0) into pid, inserted;
     if inserted then n_new := n_new + 1; else n_seen := n_seen + 1; end if;
