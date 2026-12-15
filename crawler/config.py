@@ -20,6 +20,10 @@ NAVER_CLIENT_SECRET = env("NAVER_CLIENT_SECRET")
 
 IG_USER_ID = env("IG_USER_ID")
 IG_ACCESS_TOKEN = env("IG_ACCESS_TOKEN")
+# the stores' own Instagram accounts read for new products (store=username, comma separated)
+OFFICIAL_ACCOUNTS = dict(
+    pair.split("=", 1) for pair in env("OFFICIAL_ACCOUNTS", "gs25=gs25_official").split(",") if "=" in pair
+)
 THREADS_ACCESS_TOKEN = env("THREADS_ACCESS_TOKEN")
 
 SLACK_WEBHOOK_URL = env("SLACK_WEBHOOK_URL")

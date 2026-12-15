@@ -15,7 +15,7 @@ import traceback
 import urllib.parse
 from typing import Optional
 
-from . import images, alerts, config, fallback, net, scoring, summarize, tagging
+from . import images, alerts, config, fallback, net, official_sns, scoring, summarize, tagging
 from .matching import Candidate, match
 from .mentions import instagram, press, threads
 from .mentions.common import is_soldout
@@ -49,24 +49,34 @@ class Pipeline:
             for p in items[:5]:
                 print(f"  {store}: {clean_name(p.name)} {p.price} {category_for(p.name, p.raw_category)}")
             return len(items)
-        existing = {r["name_norm"]: r for r in self.db.select("products", f"select=id,name_norm,locked_fields&store=eq.{store}")}
+        existing = {r["name_norm"]: r for r in self.db.select("products", f"select=id,name_norm,locked_fields,image_url,price&store=eq.{store}")}
         bootstrap = not existing  # first run for this store: the site's whole list is not "new this week"
         stamp = iso(now())
-        new_rows, seen_rows = [], []
+        new_rows, seen_rows, touch = [], [], []
         for p in items:
             key = name_norm(p.name)
             if not key:
                 continue
             if key in existing:
-                seen_rows.append({"store": store, "name_norm": key, "name": clean_name(p.name), "price": p.price,
-                                  "image_url": p.image_url, "source_url": p.source_url, "raw_category": p.raw_category,
-                                  "last_seen_at": stamp, "is_active": True})
+                row = existing[key]
+                seen_rows.append({"store": store, "name_norm": key, "last_seen_at": stamp, "is_active": True})
+                # only fill in what we lack; the local collector's official photos and names win
+                patch = {}
+                if p.image_url and not row.get("image_url") and "image_url" not in (row.get("locked_fields") or []):
+                    patch["image_url"] = p.image_url
+                if p.price and not row.get("price"):
+                    patch["price"] = p.price
+                if patch:
+                    touch.append((row["id"], patch))
             else:
                 first_seen = stamp if (not bootstrap or p.is_new_badge) else iso(now() - dt.timedelta(days=config.NEW_WINDOW_DAYS + 1))
                 new_rows.append({"store": store, "name": clean_name(p.name), "name_norm": key, "price": p.price,
                                  "image_url": p.image_url, "source_url": p.source_url, "raw_category": p.raw_category,
                                  "category": category_for(p.name, p.raw_category), "first_seen_at": first_seen,
                                  "last_seen_at": stamp, "status": status})
+                existing[key] = {"id": None, "image_url": p.image_url, "price": p.price}
+        for pid, patch in touch:
+            self.db.patch("products", f"id=eq.{pid}", patch)
         self.db.insert("products", new_rows, returning=False)
         self.db.upsert("products", seen_rows, "store,name_norm")
         return len(new_rows)
@@ -231,8 +241,22 @@ class Pipeline:
         if not self.dry:
             modes.update(self.db.setting("source_mode", {}) or {})
         fallback_stores = set()
+        # the stores' own Instagram accounts (GS25 has no product list on the web)
+        sns_products, sns_mentions = official_sns.collect(None if self.dry else self.db)
+        by_store: dict[str, list] = {}
+        for rp in sns_products:
+            by_store.setdefault(rp.store, []).append(rp)
+        for store, mine in by_store.items():
+            try:
+                n = self.store_products(store, mine)
+                print(f"[{store}] {n} new from the official Instagram account")
+            except Exception as e:
+                self.problems.append(f"{store} 인스타 저장: {e}")
         for store in STORES:
-            items = self.crawl_store(store, modes.get(store, "web")) if modes.get(store, "web") == "web" else None
+            mode = modes.get(store, "web")
+            if mode == "local":  # read in Korea by collector/store_collector.js; nothing to do here
+                continue
+            items = self.crawl_store(store, mode) if mode == "web" else None
             if items is None:
                 fallback_stores.add(store)
                 continue
@@ -244,7 +268,7 @@ class Pipeline:
                 traceback.print_exc()
         if self.run == "morning":
             self.promos()
-        ments = self.mentions()
+        ments = self.mentions() + sns_mentions
         if fallback_stores:
             cands = fallback.candidates(ments, fallback_stores)
             print(f"[fallback] {len(cands)} candidates from press/SNS for {sorted(fallback_stores)}")

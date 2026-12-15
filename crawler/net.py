@@ -110,3 +110,10 @@ def get_text(url: str, **kw) -> str:
 
 def get_json(url: str, **kw) -> Any:
     return json.loads(request(url, **kw).decode("utf-8"))
+
+
+def get_bytes(url: str, timeout: int = 25) -> tuple[bytes, str]:
+    """a file from an official API/CDN (no robots.txt step): (body, content-type)"""
+    req = urllib.request.Request(url, headers={"User-Agent": config.USER_AGENT})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read(), (r.headers.get("Content-Type") or "").split(";")[0].strip().lower()

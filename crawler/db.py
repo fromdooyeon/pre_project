@@ -13,7 +13,8 @@ class Db:
     def __init__(self, url: str = config.SUPABASE_URL, key: str = config.SUPABASE_SERVICE_ROLE_KEY):
         if not url or not key:
             raise RuntimeError("SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY must be set")
-        self.base = url.rstrip("/") + "/rest/v1/"
+        self.root = url.rstrip("/")
+        self.base = self.root + "/rest/v1/"
         self.headers = {"apikey": key, "Authorization": f"Bearer {key}"}
 
     def _call(self, method: str, path: str, body: Any = None, prefer: Optional[str] = None) -> Any:
@@ -69,3 +70,13 @@ class Db:
 
     def set_setting(self, key: str, value: Any) -> None:
         self.upsert("settings", [{"key": key, "value": value}], "key")
+
+
+    def upload_public(self, bucket: str, path: str, body: bytes, content_type: str) -> str:
+        """put a file in a public Storage bucket (overwriting) and return its public URL"""
+        import urllib.request
+        req = urllib.request.Request(f"{self.root}/storage/v1/object/{bucket}/{path}", data=body, method="POST",
+                                     headers={**self.headers, "Content-Type": content_type, "x-upsert": "true", "Cache-Control": "604800"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            r.read()
+        return f"{self.root}/storage/v1/object/public/{bucket}/{path}"

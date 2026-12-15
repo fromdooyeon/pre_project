@@ -40,6 +40,7 @@ python -m crawler.main --dry-run --run morning       # DB 없이 수집만 해�
    - `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_PASSWORD`, `REVALIDATE_SECRET`, `EVENTS_SALT`
 3. **GitHub 저장소 Settings › Secrets and variables › Actions**에 수집기용 비밀값을 넣습니다.
    - 필수: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SITE_URL`(배포 주소), `REVALIDATE_SECRET`(Vercel과 같은 값)
+   - 인스타그램 공식 계정 신상 수집(GS25): `IG_USER_ID`·`IG_ACCESS_TOKEN` — 우리 인스타그램 프로페셔널 계정 + 페이스북 페이지 + Meta 앱의 토큰. 읽을 계정은 `OFFICIAL_ACCOUNTS`(기본 `gs25=gs25_official`)
    - 선택: `ANTHROPIC_API_KEY`(입맛 태깅·한 줄 요약. 없으면 키워드 규칙으로 대체), `NAVER_CLIENT_ID`·`NAVER_CLIENT_SECRET`(뉴스 검색. 없으면 Google 뉴스 RSS), `IG_USER_ID`·`IG_ACCESS_TOKEN`(Meta 앱 심사 후), `THREADS_ACCESS_TOKEN`(키워드 검색 권한 승인 후), `SLACK_WEBHOOK_URL`(실패 알림)
 4. Actions 탭에서 **crawl** 워크플로를 `dry_run`으로 한 번 수동 실행해 4사 수집이 되는지 확인합니다.
 
