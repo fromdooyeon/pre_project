@@ -172,7 +172,11 @@ a { color: var(--pink-strong); }
 @media (min-width: 1024px) { .store-menu-wrap { padding: 0; } .home-main .section, .home-main .scroll-x { padding-left: 0; padding-right: 0; } }
 
 .reco-box { margin: 0 16px; padding: 20px 16px 16px; border-radius: var(--radius-sheet); background: var(--pink-tint); display: flex; flex-direction: column; gap: 14px; }
-.reco-head { display: flex; align-items: center; gap: 10px; }
+.reco-box { position: relative; scroll-margin-top: 80px; }
+.reco-close { position: absolute; top: 12px; right: 12px; min-height: 36px; padding: 0 12px; border: 0; border-radius: 999px; background: rgba(255,255,255,.85); color: var(--ink-sub); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.reco-close:hover { background: #fff; color: var(--ink); }
+.reco-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.reco-head { display: flex; align-items: center; gap: 10px; padding-right: 72px; }
 .reco-head img { width: 56px; height: 56px; }
 .reco-head small { display: block; font-size: 12px; font-weight: 700; color: var(--moa-green); }
 .reco-head strong { display: block; font-size: 18px; line-height: 24px; font-weight: 800; letter-spacing: -0.02em; }
@@ -249,6 +253,11 @@ a { color: var(--pink-strong); }
 .chat-opts .sm-opt { width: 100%; height: 100%; }
 .chat-actions { display: flex; gap: 8px; align-items: center; }
 .chat-actions .note { flex-grow: 1; text-align: center; font-size: 13px; color: var(--ink-sub); }
+.chat-done { display: flex; flex-direction: column; gap: 8px; }
+.chat-done .btn-link { flex-grow: 0; min-height: 52px; }
+.chat-done-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.chat-text-btn { min-height: 44px; border: 1px solid var(--line); border-radius: var(--radius-button); background: var(--bg); color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none; cursor: pointer; word-break: keep-all; }
+.chat-text-btn:hover { border-color: var(--pink); color: var(--pink-strong); }
 .btn-link { flex-grow: 1; height: 48px; border-radius: var(--radius-button); background: var(--pink-strong); color: #fff; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none; }
 @keyframes popIn { 0% { opacity: 0; transform: translateY(12px) scale(.94); } 60% { opacity: 1; transform: translateY(-2px) scale(1.01); } 100% { opacity: 1; transform: none; } }
 @keyframes slideIn { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }

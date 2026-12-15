@@ -121,7 +121,9 @@ export function purposeFit(p: Product, a: TasteAnswers): number {
 export const tooSpicy = (p: Product, a: TasteAnswers) => !!p.taste && p.taste.spicy >= a.spicy + 2;
 
 export function recommend(products: Product[], a: TasteAnswers, limit = 20, minimum = 6): Match[] {
-  const pool = products.filter((p) => p.taste && a.kinds.includes(p.taste.kind) && !tooSpicy(p, a));
+  const eligible = products.filter((p) => p.taste && a.kinds.includes(p.taste.kind) && !tooSpicy(p, a));
+  const withPhoto = eligible.filter((p) => p.imageUrl);
+  const pool = withPhoto.length >= minimum ? withPhoto : eligible;
   const scored = pool
     .map((p) => {
       const taste = tasteSimilarity(p, a);

@@ -203,9 +203,17 @@ export default function MoaChat({ products, onClose }: { products: Product[]; on
         )}
         {typing && <span className="muted" style={{ alignSelf: 'center', fontSize: 13, paddingBottom: 14 }}>모아가 생각하는 중이에요</span>}
         {done && (
-          <div className="chat-actions rise">
-            <Button variant="quiet" onClick={restart} style={{ width: 110 }}>다시 하기</Button>
-            <Link href="/?taste=1" className="btn-link" onClick={onClose}>내 입맛 신상 더 보기</Link>
+          <div className="chat-done rise">
+            <Link href="/#reco" className="btn-link" onClick={onClose}>내 입맛 신상 보러 가기</Link>
+            <div className="chat-done-row">
+              <button type="button" className="chat-text-btn" onClick={() => setStep(4)}>← 이전 질문</button>
+              <button type="button" className="chat-text-btn" onClick={restart}>처음부터 다시</button>
+              {onClose ? (
+                <button type="button" className="chat-text-btn" onClick={onClose}>닫기 ✕</button>
+              ) : (
+                <Link href="/" className="chat-text-btn">홈으로</Link>
+              )}
+            </div>
           </div>
         )}
       </div>

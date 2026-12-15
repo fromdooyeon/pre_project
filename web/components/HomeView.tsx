@@ -13,7 +13,7 @@ export default function HomeView({ data }: { data: SiteData }) {
   const [cat, setCat] = useState<CategoryId | 'all'>('all');
   const [page, setPage] = useState(0);
   const pager = useRef<HTMLDivElement>(null);
-  const { answers } = useTaste();
+  const { answers, save } = useTaste();
 
   const counts = useMemo(() => {
     const c: Record<string, number> = {};
@@ -56,7 +56,12 @@ export default function HomeView({ data }: { data: SiteData }) {
           <RankTicker ranking={data.ranking} />
         </div>
 
-        <section className="reco-box" aria-label="내 입맛 추천">
+        <section className="reco-box" id="reco" aria-label="내 입맛 추천">
+          {answers && (
+            <button type="button" className="reco-close" aria-label="추천 닫고 처음으로" onClick={() => save(null)}>
+              닫기 ✕
+            </button>
+          )}
           <div className="reco-head">
             <img src={answers ? '/brand/moa-love.png' : '/brand/moa-idea.png'} alt="" />
             <div>
@@ -71,7 +76,10 @@ export default function HomeView({ data }: { data: SiteData }) {
                   <ProductCard key={m.product.id} product={m.product} match={m.similar ? undefined : m.match} />
                 ))}
               </div>
-              <Button variant="ghost" onClick={openMoa} style={{ alignSelf: 'center' }}>모아랑 다시 찾기</Button>
+              <div className="reco-actions">
+                <Button variant="primary" onClick={openMoa}>모아랑 다시 찾기</Button>
+                <Button variant="quiet" onClick={() => save(null)}>추천 닫기</Button>
+              </div>
             </>
           ) : (
             <Button variant="primary" block onClick={openMoa}>모아랑 입맛 찾기</Button>
