@@ -1,6 +1,6 @@
 'use client';
 import { useMemo, useRef, useState } from 'react';
-import { CategoryChip, MoaBubble, ProductCard, RankList, RankTicker, StoreChip, Button } from './ui';
+import { CategoryChip, ProductCard, RankList, RankTicker, StoreChip, Button } from './ui';
 import { openMoa } from './ChatLauncher';
 import { useTaste } from '@/lib/client';
 import { CATEGORIES } from '@/lib/categories';
@@ -151,10 +151,6 @@ export default function HomeView({ data }: { data: SiteData }) {
             <a href="/ranking" style={{ fontSize: 13, fontWeight: 700, textDecoration: 'none', padding: '8px 4px' }}>전체 보기</a>
           </div>
           <RankList ranking={data.ranking} />
-        </section>
-        <section style={{ padding: 20, borderRadius: 24, background: 'var(--pink-tint)', display: 'flex', flexDirection: 'column', gap: 14 }}>
-          <MoaBubble pose="idea">내 입맛 알려주면 이번 주 신상 중에 딱 맞는 걸 골라줄게!</MoaBubble>
-          <Button variant="primary" block onClick={openMoa}>30초 입맛 찾기</Button>
         </section>
       </aside>
     </div>

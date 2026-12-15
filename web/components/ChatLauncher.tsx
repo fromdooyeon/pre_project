@@ -12,6 +12,7 @@ export const openMoa = () => window.dispatchEvent(new Event('moa:open'));
 
 export default function ChatLauncher({ products }: { products: Product[] }) {
   const [open, setOpen] = useState(false);
+  const [tip, setTip] = useState(false);
   const path = usePathname();
   const hidden = path.startsWith('/admin') || path.startsWith('/chat');
 
@@ -23,6 +24,17 @@ export default function ChatLauncher({ products }: { products: Product[] }) {
     }, 3000);
     return () => clearTimeout(t);
   }, [hidden]);
+
+  // Moa's speech bubble next to the button: shows a moment after the page settles, until closed once
+  useEffect(() => {
+    if (hidden || open || flag.get('moa_tip_closed')) return setTip(false);
+    const t = setTimeout(() => setTip(true), 1200);
+    return () => clearTimeout(t);
+  }, [hidden, open, path]);
+  const closeTip = () => {
+    flag.set('moa_tip_closed');
+    setTip(false);
+  };
 
   useEffect(() => {
     const onOpen = () => setOpen(true);
@@ -45,6 +57,20 @@ export default function ChatLauncher({ products }: { products: Product[] }) {
   if (hidden) return null;
   return (
     <>
+      {!open && tip && (
+        <div className="moa-tip" role="status">
+          <button type="button" className="moa-tip-close" aria-label="말풍선 닫기" onClick={closeTip}>×</button>
+          <span className="moa-tip-name">모아</span>
+          <p>
+            내 입맛 알려주면
+            <br />
+            이번 주 신상 중에 딱 맞는 걸 골라줄게!
+          </p>
+          <button type="button" className="moa-tip-cta" onClick={() => setOpen(true)}>
+            30초 입맛 찾기 →
+          </button>
+        </div>
+      )}
       {!open && (
         <button type="button" className="moa-fab sm-press" aria-label="모아에게 입맛 추천받기" onClick={() => setOpen(true)}>
           <img src={MOA.cheer} alt="" />

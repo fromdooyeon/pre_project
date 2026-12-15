@@ -196,7 +196,20 @@ a { color: var(--pink-strong); }
 
 /* floating moa button */
 .moa-fab { position: fixed; right: 16px; bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 45; width: 64px; height: 64px; border-radius: 999px; background: var(--bg); border: 2px solid var(--pink); box-shadow: var(--shadow-lift); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
-.moa-fab img { width: 54px; height: 54px; }
+.moa-fab img { width: 54px; height: 54px; animation: moa-bob 3.2s ease-in-out infinite; }
+/* Moa's speech bubble: sits beside and slightly above the floating button, with room to breathe */
+.moa-tip { position: fixed; z-index: 44; right: 92px; bottom: calc(112px + env(safe-area-inset-bottom)); width: min(272px, calc(100vw - 124px)); padding: 16px 18px 14px; background: var(--bg); border: 1.5px solid var(--line); border-radius: 20px 20px 6px 20px; box-shadow: var(--shadow-lift); word-break: keep-all; animation: moa-tip-in .45s cubic-bezier(.2,.9,.3,1.2) both, moa-float 4s ease-in-out .45s infinite; }
+.moa-tip p { margin: 4px 0 12px; font-size: 15px; line-height: 1.55; font-weight: 600; color: var(--ink); }
+.moa-tip-name { font-size: 12px; font-weight: 800; color: var(--pink-strong); }
+.moa-tip-cta { border: 0; background: var(--pink-tint); color: var(--pink-strong); font: inherit; font-size: 13px; font-weight: 800; padding: 9px 14px; border-radius: 999px; cursor: pointer; }
+.moa-tip-cta:hover { background: var(--pink); color: #fff; }
+.moa-tip-close { position: absolute; top: 6px; right: 6px; width: 32px; height: 32px; border: 0; background: none; border-radius: 999px; font-size: 20px; line-height: 1; color: var(--ink-sub); cursor: pointer; }
+.moa-tip-close:hover { background: var(--line); }
+@keyframes moa-tip-in { from { opacity: 0; transform: translateY(10px) scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes moa-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes moa-bob { 0%, 100% { transform: translateY(0) rotate(0); } 30% { transform: translateY(-3px) rotate(-4deg); } 60% { transform: translateY(0) rotate(3deg); } }
+@media (min-width: 1024px) { .moa-tip { right: 104px; bottom: 56px; } }
+@media (prefers-reduced-motion: reduce) { .moa-tip, .moa-fab img { animation: none; } }
 @media (min-width: 1024px) { .moa-fab { bottom: 24px; right: 24px; } }
 
 /* chat sheet */
