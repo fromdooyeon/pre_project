@@ -76,6 +76,7 @@ body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: v
 .sm-card-sum { margin: 0; font-size: 13px; line-height: 19px; color: var(--ink-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sm-card-link { align-self: flex-start; font-size: 12px; line-height: 16px; font-weight: 700; color: var(--pink-strong); text-decoration: none; padding: 2px 0; }
 .sm-card-link:hover { text-decoration: underline; }
+.sm-card-note { margin: 0; font-size: 11px; line-height: 15px; color: var(--ink-sub); word-break: keep-all; }
 .sm-card-match { font-size: 12px; font-weight: 700; color: var(--pink-strong); }
 .sm-ticker { display: flex; align-items: center; gap: var(--space-3); height: 44px; padding: 0 var(--space-4); border-radius: var(--radius-pill); border: 1.5px solid var(--line); background: var(--bg); box-shadow: var(--shadow-soft); cursor: pointer; overflow: hidden; }
 .sm-ticker-label { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; color: var(--pink-strong); flex: none; }

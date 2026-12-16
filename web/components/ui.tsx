@@ -1,5 +1,5 @@
 'use client';
-import { photoSrc, sourceLabel } from '@/lib/photo';
+import { GS25_APP_NOTE, photoSrc, sourceLabel } from '@/lib/photo';
 // React ports of the 편의점 신상모아 design system components (window.ShinsangMoa in the design system).
 import { useEffect, useState, type ButtonHTMLAttributes, type CSSProperties, type ReactNode } from 'react';
 import Link from 'next/link';
@@ -118,6 +118,7 @@ export function ProductCard({ product: p, match }: { product: Product; match?: n
           {sourceLabel(p.sourceUrl, store.name)}에서 보기 ↗
         </a>
       )}
+      {p.store === 'gs25' && <p className="sm-card-note">{GS25_APP_NOTE}</p>}
       {match !== undefined && match >= 70 && <span className="sm-card-match">내 입맛 {match}% 일치</span>}
     </article>
   );

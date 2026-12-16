@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { SiteHeader } from '@/components/Chrome';
 import { OutLink, TasteMatch, ViewTracker } from '@/components/DetailParts';
 import { Badge, LikeButton, ProductCard, ProductPhoto } from '@/components/ui';
-import { photoSrc, sourceLabel } from '@/lib/photo';
+import { GS25_APP_NOTE, photoSrc, sourceLabel } from '@/lib/photo';
 import { getProduct } from '@/lib/data';
 import { categoryName } from '@/lib/categories';
 import { isNew, updatedLabel, won } from '@/lib/format';
@@ -115,6 +115,7 @@ export default async function ProductPage({ params }: Params) {
               )}{' '}
               · 편의점 신상모아는 각 편의점과 제휴하지 않은 비공식 정보 서비스예요.
             </p>
+            {p.store === 'gs25' && <p className="sm-card-note" style={{ margin: 0 }}>{GS25_APP_NOTE}</p>}
           </div>
         </div>
 
