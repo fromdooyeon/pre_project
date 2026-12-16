@@ -1,0 +1,805 @@
+{
+ "note": "12월 보도자료로 확인한 실제 신상 (DB 연결 전 임시 반영). mentionCount = 확인한 기사 수.",
+ "lastUpdatedAt": "2026-12-15T01:50:00+09:00",
+ "products": [
+  {
+   "id": "r01",
+   "store": "cu",
+   "name": "콰트로 안주 플래터",
+   "price": null,
+   "imageUrl": null,
+   "sourceUrl": "https://cu.bgfretail.com/",
+   "category": "etc",
+   "firstSeenAt": "2026-12-14T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "etc",
+    "sweet": 25,
+    "texture": 30,
+    "spicy": 1,
+    "purpose": "snack"
+   },
+   "summary": "스팸튀김·소시지 등 맥주 안주 4종 한 판",
+   "summaryType": "intro",
+   "mentionCount": 5,
+   "summaryAt": "2026-12-15T01:50:00+09:00",
+   "popularity": 0.833
+  },
+  {
+   "id": "r02",
+   "store": "cu",
+   "name": "치즈 플래터 싱글",
+   "price": 10900,
+   "imageUrl": null,
+   "sourceUrl": "https://cu.bgfretail.com/",
+   "category": "etc",
+   "firstSeenAt": "2026-12-14T07:00:00+09:00",
+   "promo": "할인",
+   "taste": {
+    "kind": "etc",
+    "sweet": 35,
+    "texture": 60,
+    "spicy": 0,
+    "purpose": "snack"
+   },
+   "summary": "와인 곁들이기 좋은 1~2인용 치즈 모둠",
+   "summaryType": "intro",
+   "mentionCount": 4,
+   "summaryAt": "2026-12-15T01:50:00+09:00",
+   "popularity": 0.667
+  },
+  {
+   "id": "r03",
+   "store": "cu",
+   "name": "음mmm! 리슬링",
+   "price": 14900,
+   "imageUrl": null,
+   "sourceUrl": "https://cu.bgfretail.com/",
+   "category": "etc",
+   "firstSeenAt": "2026-12-09T07:00:00+09:00",
+   "promo": "할인",
+   "taste": {
+    "kind": "etc",
+    "sweet": 60,
+    "texture": 50,
+    "spicy": 0,
+    "purpose": "snack"
+   },
+   "summary": "레몬·복숭아 향에 산뜻한 산미의 독일 화이트",
+   "summaryType": "intro",
+   "mentionCount": 3,
+   "summaryAt": "2026-12-15T01:50:00+09:00",
+   "popularity": 0.5
+  },
+  {
+   "id": "r04",
+   "store": "gs25",
+   "name": "복심이 딸기샌드위치",
+   "price": 3900,
+   "imageUrl": null,
+   "sourceUrl": "https://gs25.gsretail.com/",
+   "category": "sandwich",
+   "firstSeenAt": "2026-12-08T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "sandwich",
+    "sweet": 85,
+    "texture": 85,
+    "spicy": 0,
+    "purpose": "snack"
+   },
+   "summary": "우유 크림에 제철 딸기, 복심이 띠부씰 동봉",
+   "summaryType": "intro",
+   "mentionCount": 6,
+   "summaryAt": "2026-12-15T01:50:00+09:00",
+   "popularity": 1.0
+  },
+  {
+   "id": "r05",
+   "store": "gs25",
+   "name": "로로멜로 딸기꾸덕바",
+   "price": null,
+   "imageUrl": null,
+   "sourceUrl": "https://gs25.gsretail.com/",
+   "category": "icecream",
+   "firstSeenAt": "2026-12-09T07:00:00+09:00",
+   "promo": "1+1",
+   "taste": {
+    "kind": "etc",
+    "sweet": 85,
+    "texture": 40,
+    "spicy": 0,
+    "purpose": "snack"
+   },
+   "summary": "딸기 다이스 아이스크림에 바삭한 딸기 코팅",
+   "summaryType": "intro",
+   "mentionCount": 4,
+   "summaryAt": "2026-12-15T01:50:00+09:00",
+   "popularity": 0.667
+  },
+  {
+   "id": "r06",
+   "store": "gs25",
+   "name": "로로멜로 레어치즈타르트",
+   "price": null,
+   "imageUrl": null,
+   "sourceUrl": "https://gs25.gsretail.com/",
+   "category": "bakery",
+   "firstSeenAt": "2026-12-09T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "bread",
+    "sweet": 70,
+    "texture": 60,
+    "spicy": 0,
+    "purpose": "snack"
+   },
+   "summary": "생딸기와 크럼블을 올린 꾸덕한 치즈타르트",
+   "summaryType": "intro",
+   "mentionCount": 3,
+   "summaryAt": "2026-12-15T01:50:00+09:00",
+   "popularity": 0.5
+  },
+  {
+   "id": "r07",
+   "store": "gs25",
+   "name": "로로멜로 딸기요거트카스테라",
+   "price": null,
+   "imageUrl": null,
+   "sourceUrl": "https://gs25.gsretail.com/",
+   "category": "bakery",
+   "firstSeenAt": "2026-12-03T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "bread",
+    "sweet": 80,
+    "texture": 90,
+    "spicy": 0,
+    "purpose": "snack"
+   },
+   "summary": "딸기와 요거트 크림을 품은 촉촉한 카스텔라",
+   "summaryType": "intro",
+   "mentionCount": 2,
+   "summaryAt": "2026-12-15T01:50:00+09:00",
+   "popularity": 0.333
+  },
+  {
+   "id": "r08",
+   "store": "gs25",
+   "name": "태극당 크림단팥빵",
+   "price": null,
+   "imageUrl": null,
+   "sourceUrl": "https://gs25.gsretail.com/",
+   "category": "bakery",
+   "firstSeenAt": "2026-12-03T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "bread",
+    "sweet": 80,
+    "texture": 85,
+    "spicy": 0,
+    "purpose": "snack"
+   },
+   "summary": "노포 빵집 태극당과 함께 만든 크림단팥빵",
+   "summaryType": "intro",
+   "mentionCount": 1,
+   "summaryAt": "2026-12-15T01:50:00+09:00",
+   "popularity": 0.167
+  },
+  {
+   "id": "r09",
+   "store": "gs25",
+   "name": "크라운 삼겹살칩",
+   "price": null,
+   "imageUrl": null,
+   "sourceUrl": "https://gs25.gsretail.com/",
+   "category": "snack",
+   "firstSeenAt": "2026-12-03T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "snack",
+    "sweet": 20,
+    "texture": 10,
+    "spicy": 0,
+    "purpose": "snack"
+   },
+   "summary": "고소한 삼겹살 구이 맛을 낸 바삭한 스낵",
+   "summaryType": "intro",
+   "mentionCount": 1,
+   "summaryAt": "2026-12-15T01:50:00+09:00",
+   "popularity": 0.167
+  },
+  {
+   "id": "r10",
+   "store": "gs25",
+   "name": "콘칩 김장김치맛",
+   "price": null,
+   "imageUrl": null,
+   "sourceUrl": "https://gs25.gsretail.com/",
+   "category": "snack",
+   "firstSeenAt": "2026-12-03T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "snack",
+    "sweet": 25,
+    "texture": 10,
+    "spicy": 1,
+    "purpose": "snack"
+   },
+   "summary": "콘칩에 김장김치의 새콤한 맛을 입힌 과자",
+   "summaryType": "intro",
+   "mentionCount": 1,
+   "summaryAt": "2026-12-15T01:50:00+09:00",
+   "popularity": 0.167
+  },
+  {
+   "id": "r11",
+   "store": "gs25",
+   "name": "스윙칩 까르보불닭",
+   "price": null,
+   "imageUrl": null,
+   "sourceUrl": "https://gs25.gsretail.com/",
+   "category": "snack",
+   "firstSeenAt": "2026-12-03T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "snack",
+    "sweet": 40,
+    "texture": 10,
+    "spicy": 3,
+    "purpose": "snack"
+   },
+   "summary": "크림 단맛 뒤 불닭 매운맛이 오는 감자칩",
+   "summaryType": "intro",
+   "mentionCount": 1,
+   "summaryAt": "2026-12-15T01:50:00+09:00",
+   "popularity": 0.167
+  },
+  {
+   "id": "r12",
+   "store": "gs25",
+   "name": "신라면 해물어묵",
+   "price": null,
+   "imageUrl": null,
+   "sourceUrl": "https://gs25.gsretail.com/",
+   "category": "noodle",
+   "firstSeenAt": "2026-12-03T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "noodle",
+    "sweet": 20,
+    "texture": 50,
+    "spicy": 3,
+    "purpose": "meal"
+   },
+   "summary": "신라면에 해물과 어묵을 더한 얼큰한 국물",
+   "summaryType": "intro",
+   "mentionCount": 1,
+   "summaryAt": "2026-12-15T01:50:00+09:00",
+   "popularity": 0.167
+  },
+  {
+   "id": "r13",
+   "store": "gs25",
+   "name": "혜자로운 정통우동",
+   "price": null,
+   "imageUrl": null,
+   "sourceUrl": "https://gs25.gsretail.com/",
+   "category": "noodle",
+   "firstSeenAt": "2026-12-03T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "noodle",
+    "sweet": 35,
+    "texture": 80,
+    "spicy": 0,
+    "purpose": "meal"
+   },
+   "summary": "가쓰오 국물의 정통 우동 간편식",
+   "summaryType": "intro",
+   "mentionCount": 1,
+   "summaryAt": "2026-12-15T01:50:00+09:00",
+   "popularity": 0.167
+  },
+  {
+   "id": "r14",
+   "store": "gs25",
+   "name": "이달의도시락 12월 홈파티",
+   "price": null,
+   "imageUrl": null,
+   "sourceUrl": "https://gs25.gsretail.com/",
+   "category": "lunchbox",
+   "firstSeenAt": "2026-12-03T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "rice",
+    "sweet": 45,
+    "texture": 60,
+    "spicy": 1,
+    "purpose": "meal"
+   },
+   "summary": "연말 홈파티 메뉴를 담은 12월 한정 도시락",
+   "summaryType": "intro",
+   "mentionCount": 1,
+   "summaryAt": "2026-12-15T01:50:00+09:00",
+   "popularity": 0.167
+  },
+  {
+   "id": "r15",
+   "store": "seven",
+   "name": "수제쫀득감자볼",
+   "price": null,
+   "imageUrl": null,
+   "sourceUrl": "https://www.7-eleven.co.kr/",
+   "category": "snack",
+   "firstSeenAt": "2026-12-09T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "snack",
+    "sweet": 35,
+    "texture": 70,
+    "spicy": 0,
+    "purpose": "snack"
+   },
+   "summary": "감자 풍미에 쫀득한 식감을 살린 즉석 간식",
+   "summaryType": "intro",
+   "mentionCount": 4,
+   "summaryAt": "2026-12-15T01:50:00+09:00",
+   "popularity": 0.667
+  },
+  {
+   "id": "r16",
+   "store": "seven",
+   "name": "감자모짜치즈스틱",
+   "price": null,
+   "imageUrl": null,
+   "sourceUrl": "https://www.7-eleven.co.kr/",
+   "category": "snack",
+   "firstSeenAt": "2026-12-09T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "snack",
+    "sweet": 30,
+    "texture": 40,
+    "spicy": 0,
+    "purpose": "snack"
+   },
+   "summary": "모짜렐라 치즈에 감자를 두른 즉석 치즈스틱",
+   "summaryType": "intro",
+   "mentionCount": 4,
+   "summaryAt": "2026-12-15T01:50:00+09:00",
+   "popularity": 0.667
+  },
+  {
+   "id": "r17",
+   "store": "seven",
+   "name": "헬로키티하트티라미수",
+   "price": null,
+   "imageUrl": null,
+   "sourceUrl": "https://www.7-eleven.co.kr/",
+   "category": "bakery",
+   "firstSeenAt": "2026-12-09T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "bread",
+    "sweet": 85,
+    "texture": 90,
+    "spicy": 0,
+    "purpose": "snack"
+   },
+   "summary": "초콜릿 코팅을 깨 먹는 헬로키티 티라미수",
+   "summaryType": "intro",
+   "mentionCount": 3,
+   "summaryAt": "2026-12-15T01:50:00+09:00",
+   "popularity": 0.5
+  },
+  {
+   "id": "r18",
+   "store": "seven",
+   "name": "바삭달콤오란다",
+   "price": 1600,
+   "imageUrl": null,
+   "sourceUrl": "https://www.7-eleven.co.kr/",
+   "category": "snack",
+   "firstSeenAt": "2026-11-24T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "snack",
+    "sweet": 80,
+    "texture": 5,
+    "spicy": 0,
+    "purpose": "snack"
+   },
+   "summary": "땅콩·호박씨를 넣은 오독오독 옛날 과자",
+   "summaryType": "intro",
+   "mentionCount": 1,
+   "summaryAt": "2026-12-15T01:50:00+09:00",
+   "popularity": 0.167
+  },
+  {
+   "id": "r19",
+   "store": "seven",
+   "name": "한도초과 리얼더블치즈버거",
+   "price": 3400,
+   "imageUrl": null,
+   "sourceUrl": "https://www.7-eleven.co.kr/",
+   "category": "sandwich",
+   "firstSeenAt": "2026-11-23T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "sandwich",
+    "sweet": 35,
+    "texture": 60,
+    "spicy": 0,
+    "purpose": "meal"
+   },
+   "summary": "패티 두 장, 치즈 두 장 넣은 가성비 버거",
+   "summaryType": "intro",
+   "mentionCount": 1,
+   "summaryAt": "2026-12-15T01:50:00+09:00",
+   "popularity": 0.167
+  },
+  {
+   "id": "r20",
+   "store": "seven",
+   "name": "시경Pick 놀면 리얼바지락짬뽕라면",
+   "price": null,
+   "imageUrl": null,
+   "sourceUrl": "https://www.7-eleven.co.kr/",
+   "category": "noodle",
+   "firstSeenAt": "2026-11-19T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "noodle",
+    "sweet": 20,
+    "texture": 50,
+    "spicy": 3,
+    "purpose": "meal"
+   },
+   "summary": "바지락 원물이 들어간 얼큰한 짬뽕 라면",
+   "summaryType": "intro",
+   "mentionCount": 1,
+   "summaryAt": "2026-12-15T01:50:00+09:00",
+   "popularity": 0.167
+  },
+  {
+   "id": "r21",
+   "store": "emart24",
+   "name": "딸기크림카스테라",
+   "price": 3500,
+   "imageUrl": null,
+   "sourceUrl": "https://www.emart24.co.kr/",
+   "category": "bakery",
+   "firstSeenAt": "2026-12-11T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "bread",
+    "sweet": 85,
+    "texture": 90,
+    "spicy": 0,
+    "purpose": "snack"
+   },
+   "summary": "딸기잼과 딸기크림을 이중으로 샌딩한 카스텔라",
+   "summaryType": "intro",
+   "mentionCount": 2,
+   "summaryAt": "2026-12-15T01:50:00+09:00",
+   "popularity": 0.333
+  },
+  {
+   "id": "r22",
+   "store": "emart24",
+   "name": "화이트브레드딸기크림빵",
+   "price": 2600,
+   "imageUrl": null,
+   "sourceUrl": "https://www.emart24.co.kr/",
+   "category": "bakery",
+   "firstSeenAt": "2026-12-12T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "bread",
+    "sweet": 80,
+    "texture": 85,
+    "spicy": 0,
+    "purpose": "snack"
+   },
+   "summary": "쌀가루 쫄깃한 빵에 딸기잼 크림 가득",
+   "summaryType": "intro",
+   "mentionCount": 2,
+   "summaryAt": "2026-12-15T01:50:00+09:00",
+   "popularity": 0.333
+  },
+  {
+   "id": "r23",
+   "store": "emart24",
+   "name": "잉어왔수다",
+   "price": 2500,
+   "imageUrl": null,
+   "sourceUrl": "https://www.emart24.co.kr/",
+   "category": "icecream",
+   "firstSeenAt": "2026-12-11T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "etc",
+    "sweet": 75,
+    "texture": 50,
+    "spicy": 0,
+    "purpose": "snack"
+   },
+   "summary": "백자 잉어 연적을 본뜬 모양의 아이스크림",
+   "summaryType": "intro",
+   "mentionCount": 6,
+   "summaryAt": "2026-12-15T01:50:00+09:00",
+   "popularity": 1.0
+  },
+  {
+   "id": "r24",
+   "store": "emart24",
+   "name": "초코품은빵",
+   "price": 2700,
+   "imageUrl": null,
+   "sourceUrl": "https://www.emart24.co.kr/",
+   "category": "bakery",
+   "firstSeenAt": "2026-12-03T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "bread",
+    "sweet": 80,
+    "texture": 80,
+    "spicy": 0,
+    "purpose": "snack"
+   },
+   "summary": "잉어 연적 패키지의 초코 크림빵",
+   "summaryType": "intro",
+   "mentionCount": 6,
+   "summaryAt": "2026-12-15T01:50:00+09:00",
+   "popularity": 1.0
+  },
+  {
+   "id": "r25",
+   "store": "emart24",
+   "name": "연유로운모닝빵",
+   "price": 2900,
+   "imageUrl": null,
+   "sourceUrl": "https://www.emart24.co.kr/",
+   "category": "bakery",
+   "firstSeenAt": "2026-12-03T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "bread",
+    "sweet": 75,
+    "texture": 90,
+    "spicy": 0,
+    "purpose": "snack"
+   },
+   "summary": "연유를 더한 부드러운 모닝빵, 유물Z 시리즈",
+   "summaryType": "intro",
+   "mentionCount": 6,
+   "summaryAt": "2026-12-15T01:50:00+09:00",
+   "popularity": 1.0
+  },
+  {
+   "id": "r26",
+   "store": "emart24",
+   "name": "생각보다쫀득한커스터드빵",
+   "price": 3200,
+   "imageUrl": null,
+   "sourceUrl": "https://www.emart24.co.kr/",
+   "category": "bakery",
+   "firstSeenAt": "2026-12-03T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "bread",
+    "sweet": 75,
+    "texture": 75,
+    "spicy": 0,
+    "purpose": "snack"
+   },
+   "summary": "반가사유상 콘셉트의 쫀득한 커스터드빵",
+   "summaryType": "intro",
+   "mentionCount": 6,
+   "summaryAt": "2026-12-15T01:50:00+09:00",
+   "popularity": 1.0
+  },
+  {
+   "id": "r27",
+   "store": "emart24",
+   "name": "생각보다달콤한팥크림도넛",
+   "price": 3200,
+   "imageUrl": null,
+   "sourceUrl": "https://www.emart24.co.kr/",
+   "category": "bakery",
+   "firstSeenAt": "2026-12-03T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "bread",
+    "sweet": 85,
+    "texture": 80,
+    "spicy": 0,
+    "purpose": "snack"
+   },
+   "summary": "팥과 크림을 함께 채운 반가사유상 도넛",
+   "summaryType": "intro",
+   "mentionCount": 6,
+   "summaryAt": "2026-12-15T01:50:00+09:00",
+   "popularity": 1.0
+  },
+  {
+   "id": "r28",
+   "store": "emart24",
+   "name": "버터로운크림빵",
+   "price": 2500,
+   "imageUrl": null,
+   "sourceUrl": "https://www.emart24.co.kr/",
+   "category": "bakery",
+   "firstSeenAt": "2026-12-03T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "bread",
+    "sweet": 75,
+    "texture": 85,
+    "spicy": 0,
+    "purpose": "snack"
+   },
+   "summary": "버터 풍미 크림을 넣은 유물Z 크림빵",
+   "summaryType": "intro",
+   "mentionCount": 6,
+   "summaryAt": "2026-12-15T01:50:00+09:00",
+   "popularity": 1.0
+  },
+  {
+   "id": "r29",
+   "store": "emart24",
+   "name": "금빛묵은지참치마요김밥",
+   "price": null,
+   "imageUrl": null,
+   "sourceUrl": "https://www.emart24.co.kr/",
+   "category": "lunchbox",
+   "firstSeenAt": "2026-12-02T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "rice",
+    "sweet": 35,
+    "texture": 60,
+    "spicy": 1,
+    "purpose": "meal"
+   },
+   "summary": "강황으로 금빛을 낸 묵은지 참치마요 김밥",
+   "summaryType": "intro",
+   "mentionCount": 6,
+   "summaryAt": "2026-12-15T01:50:00+09:00",
+   "popularity": 1.0
+  },
+  {
+   "id": "r30",
+   "store": "emart24",
+   "name": "성수310 폭신피자설기",
+   "price": 3400,
+   "imageUrl": null,
+   "sourceUrl": "https://www.emart24.co.kr/",
+   "category": "bakery",
+   "firstSeenAt": "2026-12-01T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "bread",
+    "sweet": 30,
+    "texture": 85,
+    "spicy": 0,
+    "purpose": "snack"
+   },
+   "summary": "백설기 사이에 토마토소스·페퍼로니·치즈",
+   "summaryType": "intro",
+   "mentionCount": 2,
+   "summaryAt": "2026-12-15T01:50:00+09:00",
+   "popularity": 0.333
+  },
+  {
+   "id": "r31",
+   "store": "emart24",
+   "name": "요거딸기모찌",
+   "price": null,
+   "imageUrl": null,
+   "sourceUrl": "https://www.emart24.co.kr/",
+   "category": "bakery",
+   "firstSeenAt": "2026-12-01T07:00:00+09:00",
+   "promo": null,
+   "taste": {
+    "kind": "bread",
+    "sweet": 80,
+    "texture": 90,
+    "spicy": 0,
+    "purpose": "snack"
+   },
+   "summary": "국내산 딸기와 요거트 크림을 넣은 모찌",
+   "summaryType": "intro",
+   "mentionCount": 2,
+   "summaryAt": "2026-12-15T01:50:00+09:00",
+   "popularity": 0.333
+  }
+ ],
+ "ranking": [
+  {
+   "rank": 1,
+   "productId": "r23",
+   "delta": "new"
+  },
+  {
+   "rank": 2,
+   "productId": "r04",
+   "delta": "new"
+  },
+  {
+   "rank": 3,
+   "productId": "r01",
+   "delta": "new"
+  },
+  {
+   "rank": 4,
+   "productId": "r02",
+   "delta": "new"
+  },
+  {
+   "rank": 5,
+   "productId": "r05",
+   "delta": "new"
+  },
+  {
+   "rank": 6,
+   "productId": "r15",
+   "delta": "new"
+  },
+  {
+   "rank": 7,
+   "productId": "r16",
+   "delta": "new"
+  },
+  {
+   "rank": 8,
+   "productId": "r03",
+   "delta": "new"
+  },
+  {
+   "rank": 9,
+   "productId": "r06",
+   "delta": "new"
+  },
+  {
+   "rank": 10,
+   "productId": "r17",
+   "delta": "new"
+  }
+ ],
+ "keywords": [
+  {
+   "word": "딸기",
+   "count": 7
+  },
+  {
+   "word": "유물Z",
+   "count": 7
+  },
+  {
+   "word": "치즈",
+   "count": 5
+  },
+  {
+   "word": "홈파티",
+   "count": 3
+  },
+  {
+   "word": "감자",
+   "count": 3
+  },
+  {
+   "word": "불닭",
+   "count": 1
+  },
+  {
+   "word": "띠부씰",
+   "count": 1
+  },
+  {
+   "word": "와인",
+   "count": 1
+  }
+ ]
+}
