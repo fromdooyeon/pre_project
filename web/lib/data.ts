@@ -22,6 +22,7 @@ interface ProductRow {
   store: StoreId;
   name: string;
   price: number | null;
+  sale_price?: number | null;
   image_url: string | null;
   source_url: string | null;
   category: CategoryId;
@@ -63,6 +64,7 @@ async function fromSupabase(): Promise<SiteData> {
     store: r.store,
     name: r.name,
     price: r.price,
+    salePrice: r.sale_price ?? null,
     imageUrl: r.image_url,
     sourceUrl: r.source_url,
     category: r.category,

@@ -3,11 +3,11 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { SiteHeader } from '@/components/Chrome';
 import { OutLink, TasteMatch, ViewTracker } from '@/components/DetailParts';
-import { Badge, LikeButton, ProductCard, ProductPhoto } from '@/components/ui';
+import { Badge, LikeButton, PriceLine, ProductCard, ProductPhoto } from '@/components/ui';
 import { GS25_APP_NOTE, photoSrc, sourceLabel } from '@/lib/photo';
 import { getProduct } from '@/lib/data';
 import { categoryName } from '@/lib/categories';
-import { isNew, updatedLabel, won } from '@/lib/format';
+import { isNew, updatedLabel } from '@/lib/format';
 import { storeById } from '@/lib/stores';
 
 export const revalidate = 1800;
@@ -54,7 +54,7 @@ export default async function ProductPage({ params }: Params) {
             </div>
             <h1 style={{ margin: 0, fontSize: 24, lineHeight: '32px', fontWeight: 800, letterSpacing: '-0.02em' }}>{p.name}</h1>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}>
-              <span style={{ fontSize: 24, fontWeight: 800, fontVariantNumeric: 'tabular-nums' }}>{won(p.price)}</span>
+              <PriceLine p={p} big />
               <span className="muted">{released} 처음 수집 · {categoryName(p.category)}</span>
             </div>
             <p className="muted" style={{ margin: 0, lineHeight: '17px' }}>가격·행사·판매 여부는 매장과 시점에 따라 다를 수 있어요.</p>

@@ -130,7 +130,9 @@ create or replace view web_products with (security_invoker = on) as
 select p.id, p.store, p.name, p.price, p.image_url, p.source_url, p.category, p.first_seen_at,
        (select type from promos pr where pr.product_id = p.id and (pr.ends_on is null or pr.ends_on >= current_date) limit 1) as promo,
        t.kind, t.sweet, t.texture, t.spicy, t.purpose,
-       s.text as summary, s.type as summary_type, s.mention_count, s.generated_at as summary_at
+       s.text as summary, s.type as summary_type, s.mention_count, s.generated_at as summary_at,
+       -- sale price when the promo is a discount ('할인'): price stays the regular price
+       (select price_after from promos pr where pr.product_id = p.id and pr.type = '할인' and (pr.ends_on is null or pr.ends_on >= current_date) limit 1) as sale_price
 from products p
 left join taste_tags t on t.product_id = p.id
 left join summaries s on s.product_id = p.id

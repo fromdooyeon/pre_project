@@ -31,6 +31,8 @@ export interface Product {
   store: StoreId;
   name: string;
   price: number | null;
+  /** sale price when promo is '할인' and the store lists both prices; price is then the regular price */
+  salePrice?: number | null;
   imageUrl: string | null;
   sourceUrl: string | null;
   category: CategoryId;

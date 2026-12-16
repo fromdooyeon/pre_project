@@ -91,6 +91,20 @@ export function LikeButton({ id, className = 'sm-like sm-press' }: { id: string;
   );
 }
 
+/** regular price struck through + sale price + rate, when the store lists both; else the one price */
+export function PriceLine({ p, big = false }: { p: Product; big?: boolean }) {
+  const sale = p.promo === '할인' && p.salePrice && p.price && p.salePrice < p.price ? p.salePrice : null;
+  if (!sale) return <div className={big ? 'price-big' : 'sm-card-price'}>{won(p.price)}</div>;
+  const rate = Math.round((1 - sale / p.price!) * 100);
+  return (
+    <div className={`price-sale${big ? ' big' : ''}`}>
+      <del aria-label={`정가 ${won(p.price)}`}>{won(p.price)}</del>
+      <span className="price-rate">{rate}%</span>
+      <strong aria-label={`할인가 ${won(sale)}`}>{won(sale)}</strong>
+    </div>
+  );
+}
+
 export function ProductCard({ product: p, match }: { product: Product; match?: number }) {
   const store = storeById(p.store);
   return (
@@ -111,7 +125,7 @@ export function ProductCard({ product: p, match }: { product: Product; match?: n
           {p.name}
         </Link>
       </h3>
-      <div className="sm-card-price">{won(p.price)}</div>
+      <PriceLine p={p} />
       {p.summary && <p className="sm-card-sum">{p.summary}</p>}
       {p.sourceUrl && (
         <a className="sm-card-link" href={p.sourceUrl} target="_blank" rel="noopener noreferrer" onClick={() => sendEvent(p.id, 'outlink')}>

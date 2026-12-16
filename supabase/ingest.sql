@@ -99,8 +99,9 @@ begin
 
     if coalesce(it->>'promo','') in ('1+1','2+1','할인') then
       delete from promos where product_id = pid;
-      insert into promos (product_id, store, type, starts_on, ends_on)
-      values (pid, p_store, it->>'promo', current_date, (date_trunc('month', current_date) + interval '1 month - 1 day')::date);
+      insert into promos (product_id, store, type, price_after, starts_on, ends_on)
+      values (pid, p_store, it->>'promo', case when it->>'promo' = '할인' then nullif(it->>'price_after','')::int end,
+              current_date, (date_trunc('month', current_date) + interval '1 month - 1 day')::date);
     end if;
   end loop;
 

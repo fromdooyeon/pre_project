@@ -93,6 +93,11 @@ async function collectSeven() {
     const id = (li.querySelector('a[href*="fncGoView"]')?.getAttribute('href').match(/'(\d+)'/) || [])[1];
     return id ? `https://www.7-eleven.co.kr/product/${page}.asp?pCd=${id}` : undefined;
   };
+  const digits = (el) => (el?.textContent || '').replace(/[^0-9]/g, '');
+  const prices = (li) => {
+    const regular = digits(li.querySelector('.price_list del')), now = digits(li.querySelector('.price span'));
+    return regular && regular !== now ? { price: regular, price_after: now } : { price: now };
+  };
   const promoOf = (tags) => tags.find((t) => t === '1+1' || t === '2+1') || (tags.includes('할인') ? '할인' : '');
   const fresh = [...document.querySelectorAll('li')]
     .filter((li) => li.querySelector('img[src*="/upload/product"]') && li.querySelector('.name'))
@@ -102,7 +107,7 @@ async function collectSeven() {
       name: li.querySelector('.name').textContent.trim(),
       url: viewUrl('bestdosirakView', li),
       section: '간편식사',
-      price: (li.querySelector('.price span')?.textContent || '').replace(/[^0-9]/g, ''),
+      ...prices(li),
       image: 'https://www.7-eleven.co.kr' + li.querySelector('img').getAttribute('src'),
       promo: promoOf(tags),
     }));
@@ -119,7 +124,8 @@ async function collectSeven() {
         name,
         url: viewUrl('presentView', li),
         section: '',
-        price: (li.querySelector('.price span')?.textContent || '').replace(/[^0-9]/g, ''),
+        // a discounted product lists the regular price struck through (<del>) next to the sale price
+        ...prices(li),
         image: src.includes('/upload/product') ? 'https://www.7-eleven.co.kr' + src : null,
         promo: promoOf(tags),
       };
@@ -133,8 +139,14 @@ async function collectSeven() {
     await wait(300);
   }
 
-  const seen = new Set();
-  const items = [...fresh, ...tab].filter((x) => x.name !== '디폴트 이미지' && !seen.has(x.name) && seen.add(x.name));
+  // the same product can appear twice (first page and "더보기" page): keep the copy that has the regular price
+  const byName = new Map();
+  for (const x of [...fresh, ...tab]) {
+    if (x.name === '디폴트 이미지') continue;
+    const had = byName.get(x.name);
+    if (!had || (!had.price_after && x.price_after)) byName.set(x.name, had ? { ...had, ...x, image: had.image || x.image } : x);
+  }
+  const items = [...byName.values()];
   for (const it of items) if (it.image) it.image = await saveImage('seven', it.image);
   return ingest('seven', items);
 }
