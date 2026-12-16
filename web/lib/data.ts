@@ -50,7 +50,7 @@ const parseDelta = (d: string | null): RankDelta => (d === 'new' ? 'new' : Numbe
 
 async function fromSupabase(): Promise<SiteData> {
   const [rows, ranks, keywords, meta] = await Promise.all([
-    rest<ProductRow[]>('web_products?select=*&order=first_seen_at.desc&limit=1000'),
+    rest<ProductRow[]>('web_products?select=*&order=first_seen_at.desc,id.asc&limit=1000'),
     rest<RankRow[]>('web_rankings?select=*&store=eq.all&order=rank.asc'),
     rest<Keyword[]>('web_keywords?select=word,count'),
     rest<{ last_updated_at: string }[]>('web_meta?select=last_updated_at'),
