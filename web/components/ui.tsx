@@ -3,7 +3,7 @@ import { GS25_APP_NOTE, photoSrc, sourceLabel } from '@/lib/photo';
 // React ports of the 편의점 신상모아 design system components (window.ShinsangMoa in the design system).
 import { useEffect, useState, type ButtonHTMLAttributes, type CSSProperties, type ReactNode } from 'react';
 import Link from 'next/link';
-import { sendEvent, useLikes, useReducedMotion } from '@/lib/client';
+import { sendEvent, useDeviceUrl, useLikes, useReducedMotion } from '@/lib/client';
 import { deltaView, isNew, won } from '@/lib/format';
 import { storeById } from '@/lib/stores';
 import type { Product, RankEntry, StoreId } from '@/lib/types';
@@ -106,6 +106,7 @@ export function PriceLine({ p, big = false }: { p: Product; big?: boolean }) {
 }
 
 export function ProductCard({ product: p, match }: { product: Product; match?: number }) {
+  const outHref = useDeviceUrl(p.sourceUrl);
   const store = storeById(p.store);
   return (
     <article className="sm-card">
@@ -128,7 +129,7 @@ export function ProductCard({ product: p, match }: { product: Product; match?: n
       <PriceLine p={p} />
       {p.summary && <p className="sm-card-sum">{p.summary}</p>}
       {p.sourceUrl && (
-        <a className="sm-card-link" href={p.sourceUrl} target="_blank" rel="noopener noreferrer" onClick={() => sendEvent(p.id, 'outlink')}>
+        <a className="sm-card-link" href={outHref || p.sourceUrl} target="_blank" rel="noopener noreferrer" onClick={() => sendEvent(p.id, 'outlink')}>
           {sourceLabel(p.sourceUrl, store.name)}에서 보기 ↗
         </a>
       )}

@@ -1,6 +1,6 @@
 'use client';
 import { useEffect } from 'react';
-import { sendEvent, useTaste } from '@/lib/client';
+import { sendEvent, useDeviceUrl, useTaste } from '@/lib/client';
 import { purposeFit, tasteSimilarity, tooSpicy, typeName } from '@/lib/taste';
 import type { Product } from '@/lib/types';
 import { MOA } from './ui';
@@ -13,8 +13,9 @@ export function ViewTracker({ id }: { id: string }) {
 }
 
 export function OutLink({ id, href, className, children }: { id: string; href: string; className?: string; children: React.ReactNode }) {
+  const deviceHref = useDeviceUrl(href);
   return (
-    <a href={href} className={className} target="_blank" rel="noopener noreferrer" onClick={() => sendEvent(id, 'outlink')}>
+    <a href={deviceHref || href} className={className} target="_blank" rel="noopener noreferrer" onClick={() => sendEvent(id, 'outlink')}>
       {children}
     </a>
   );

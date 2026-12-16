@@ -1,6 +1,7 @@
 'use client';
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { isAnswers, STORAGE_KEY, type TasteAnswers } from './taste';
+import { deviceUrl, isMobileUA } from './photo';
 
 const LIKES_KEY = 'moa_likes_v1';
 
@@ -100,3 +101,12 @@ export const flag = {
   get: (k: string) => safeGet(`moa_flag_${k}`) === '1',
   set: (k: string) => safeSet(`moa_flag_${k}`, '1'),
 };
+
+/** an outbound link's address for this device (see deviceUrl): PC address first, swapped after mount on a phone */
+export function useDeviceUrl(url: string | null | undefined) {
+  const [href, setHref] = useState(url ?? '');
+  useEffect(() => {
+    setHref(url ? deviceUrl(url, isMobileUA(navigator.userAgent)) : '');
+  }, [url]);
+  return href;
+}

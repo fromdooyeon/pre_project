@@ -102,18 +102,15 @@ export default async function ProductPage({ params }: Params) {
 
             <div className="buy-bar">
               <LikeButton id={p.id} className="like-btn sm-press" />
-              <OutLink id={p.id} href={store.stockUrl} className="btn-link">
-                {store.stockLabel}에서 재고 확인 ↗
-              </OutLink>
+              {p.sourceUrl && (
+                <OutLink id={p.id} href={p.sourceUrl} className="btn-link">
+                  {sourceLabel(p.sourceUrl, store.name)}에서 보기 ↗
+                </OutLink>
+              )}
             </div>
             <p className="muted" style={{ margin: 0, lineHeight: '17px' }}>
-              출처:{' '}
-              {p.sourceUrl ? (
-                <OutLink id={p.id} href={p.sourceUrl}>{sourceLabel(p.sourceUrl, store.name)} ↗</OutLink>
-              ) : (
-                `${store.name} 보도자료 · 공식 SNS`
-              )}{' '}
-              · 편의점 신상모아는 각 편의점과 제휴하지 않은 비공식 정보 서비스예요.
+              출처: {p.sourceUrl ? sourceLabel(p.sourceUrl, store.name) : `${store.name} 보도자료 · 공식 SNS`}
+              {' '}· 편의점 신상모아는 각 편의점과 제휴하지 않은 비공식 정보 서비스예요.
             </p>
             {p.store === 'gs25' && <p className="sm-card-note" style={{ margin: 0 }}>{GS25_APP_NOTE}</p>}
           </div>
